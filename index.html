@@ -4,15 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" id="metaThemeColor" content="#0b1120" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="S1 Blueprints" />
-<meta name="application-name" content="S1 Blueprints" />
-<link rel="icon" id="appFavicon" type="image/png" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
-<link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
-<link rel="manifest" id="appManifest" />
-<title>Schedule 1 Guide by @NeRdYViKiN</title>
+<title>Schedule 1 Blueprints Guide by @NeRdYViKiN</title>
 <style>
   :root,
   [data-theme="dark"] {
@@ -22,7 +14,7 @@
     --map-wrap-bg: #090e1a;
     --accent: #10b981;
     --accent-contrast: #052e22;
-    --accent-dim: rgba(16, 185, 129, 0.14);
+    --accent-dim: rgba(16, 185, 129, 0.15);
     --blue: #38bdf8;
     --warn: #f59e0b;
     --warn-contrast: #1c1917;
@@ -57,12 +49,28 @@
 
   * {
     box-sizing: border-box;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 
   button, input[type="checkbox"] {
     touch-action: manipulation;
+  }
+
+  @keyframes iconPop {
+    0% { transform: scale(1) rotate(0deg); }
+    40% { transform: scale(1.22) rotate(-8deg); }
+    75% { transform: scale(0.95) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes tilePulse {
+    0%, 100% { box-shadow: inset 0 0 0 2px #059669, 0 0 0 2px rgba(16, 185, 129, 0.55); }
+    50% { box-shadow: inset 0 0 0 3px #10b981, 0 0 12px 2px rgba(16, 185, 129, 0.85); }
+  }
+
+  .pop-anim {
+    animation: iconPop 0.38s ease;
   }
 
   body {
@@ -71,22 +79,19 @@
     color: var(--text);
     display: flex;
     min-height: 100vh;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
+    overflow-x: hidden;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Fixed Sidebar */
+  /* Sidebar */
   .sidebar {
-    width: 280px;
+    width: 292px;
     background: var(--panel);
     border-right: 1px solid var(--border);
-    padding: 20px 16px;
+    padding: 18px 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     flex-shrink: 0;
     position: sticky;
     top: 0;
@@ -96,48 +101,143 @@
   }
 
   .brand {
-    padding: 0 6px 12px;
+    padding: 0 4px 12px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 4px;
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .brand-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+  .brand-icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     background: var(--panel-alt);
     border: 1px solid var(--border);
-    padding: 3px;
+    color: var(--accent);
+    padding: 7px;
     flex-shrink: 0;
-    object-fit: contain;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .brand-icon-btn:hover {
+    transform: translateY(-2px) scale(1.06);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  .brand-icon-btn svg {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .brand-text {
+    min-width: 0;
+    flex: 1;
   }
 
   .brand h1 {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     margin: 0;
     color: var(--accent);
     line-height: 1.2;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
-  .brand p {
+  .brand-sub-btn {
+    margin-top: 5px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 3px 8px 3px 5px;
+    border-radius: 7px;
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.15s;
+    text-align: left;
+  }
+
+  .brand-sub-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .brand-sub-btn.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .brand-sub-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+
+  .brand-sub-btn:hover .brand-sub-icon {
+    transform: scale(1.18) rotate(-8deg);
+  }
+
+  .empire-mini-stats {
+    display: none;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    padding: 9px 11px;
     font-size: 0.76rem;
-    color: var(--muted);
-    margin: 3px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.48;
   }
 
-  /* Sidebar Utility Controls */
+  .empire-mini-stats.open {
+    display: block;
+  }
+
+  .empire-mini-stats strong {
+    color: var(--accent);
+  }
+
+  .progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--panel-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  /* Sidebar Controls */
   .sidebar-controls {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 4px;
   }
 
-  .theme-toggle,
-  .install-toggle {
+  .theme-toggle {
     width: 100%;
     background: var(--panel-alt);
     border: 1px solid var(--border);
@@ -153,8 +253,7 @@
     transition: 0.15s;
   }
 
-  .theme-toggle:hover,
-  .install-toggle:hover {
+  .theme-toggle:hover {
     border-color: var(--accent);
   }
 
@@ -180,8 +279,8 @@
     background: transparent;
     border: 1px solid transparent;
     color: var(--text);
-    padding: 10px 12px;
-    border-radius: 8px;
+    padding: 9px 10px;
+    border-radius: 9px;
     text-align: left;
     cursor: pointer;
     display: flex;
@@ -189,7 +288,7 @@
     align-items: center;
     gap: 8px;
     transition: 0.15s;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .nav-btn:hover {
@@ -203,9 +302,43 @@
     font-weight: 700;
   }
 
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nav-icon-wrap {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+
+  .nav-btn.active .nav-icon-wrap {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .nav-btn:hover .nav-icon-wrap {
+    transform: scale(1.12) rotate(-5deg);
+  }
+
+  .nav-icon-wrap svg {
+    width: 17px;
+    height: 17px;
+  }
+
   .nav-btn .sub {
-    font-size: 0.72rem;
-    opacity: 0.85;
+    font-size: 0.69rem;
+    opacity: 0.88;
     white-space: nowrap;
   }
 
@@ -214,8 +347,8 @@
     background: transparent;
     border: 1px solid var(--border);
     color: var(--muted);
-    padding: 8px;
-    border-radius: 6px;
+    padding: 9px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 0.78rem;
     transition: 0.15s;
@@ -226,17 +359,17 @@
     border-color: #ef4444;
   }
 
-  /* Main Area - Fixed Symmetrical Layout Across Every Place */
+  /* Main Area */
   .main {
     flex: 1;
     min-width: 0;
     width: 100%;
-    padding: 24px 28px;
+    padding: 22px 28px;
     max-width: 1440px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
 
   .topbar {
@@ -245,21 +378,175 @@
     justify-content: space-between;
     align-items: center;
     gap: 14px;
-    min-height: 74px;
+    min-height: 78px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .title-icon-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    padding: 10px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .title-icon-btn:hover {
+    transform: translateY(-2px) scale(1.06);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-dim);
+  }
+
+  .title-icon-btn.spotlight-active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  .title-icon-btn svg {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .title-icon-dot {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg);
   }
 
   .topbar h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.48rem;
     line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .topbar .meta {
     color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sub-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .sub-chip:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .sub-chip.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .sub-chip svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .function-spotlight {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .function-spotlight.open {
+    display: flex;
+  }
+
+  .spotlight-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .spotlight-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .spotlight-icon-box svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .spotlight-text {
     font-size: 0.84rem;
-    margin-top: 4px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .spotlight-text strong {
+    color: var(--accent);
   }
 
   .pills {
@@ -283,7 +570,7 @@
     color: var(--accent);
   }
 
-  /* Strict 50% / 50% Equal-Width Columns Across All Rows & Pages */
+  /* 50/50 Grid */
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -292,7 +579,7 @@
   }
 
   .row-blueprint .card {
-    height: 600px;
+    height: 620px;
   }
 
   .row-checklists .card {
@@ -314,12 +601,9 @@
       border-right: none;
       border-bottom: 1px solid var(--border);
     }
-    .sidebar-controls {
-      flex-direction: row;
-    }
     .nav-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 6px;
     }
     .main {
@@ -329,7 +613,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .row-blueprint .card {
-      height: 540px;
+      height: 560px;
     }
     .row-checklists .card,
     .row-operations .card {
@@ -338,17 +622,11 @@
     }
   }
 
-  @media (max-width: 540px) {
-    .sidebar-controls {
-      flex-direction: column;
-    }
-  }
-
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -369,6 +647,32 @@
     border-bottom: 1px solid var(--border);
     padding-bottom: 8px;
     flex-shrink: 0;
+  }
+
+  .card-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .card-title-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+
+  .card-title-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card h3:hover .card-title-icon {
+    transform: scale(1.18) rotate(-6deg);
   }
 
   .card h3 span.tag {
@@ -405,7 +709,7 @@
     gap: 8px;
     background: var(--map-wrap-bg);
     padding: 10px;
-    border-radius: 8px;
+    border-radius: 9px;
     border: 1px solid var(--border);
   }
 
@@ -431,12 +735,15 @@
     background: var(--panel);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 4px 9px;
-    border-radius: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 700;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     transition: 0.12s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   .zoom-btn:hover {
@@ -458,7 +765,52 @@
     background: var(--panel);
     border: 1px solid var(--border);
     padding: 4px 6px;
-    border-radius: 5px;
+    border-radius: 6px;
+  }
+
+  .map-viewport-shell {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .map-role-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+    background: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    backdrop-filter: blur(4px);
+    padding: 5px 11px 5px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .map-role-badge:hover {
+    transform: scale(1.04);
+    border-color: var(--accent);
+  }
+
+  .map-role-badge.active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-color: #ffffff;
+  }
+
+  .map-role-badge svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
   }
 
   .map-viewport {
@@ -472,7 +824,7 @@
       linear-gradient(to bottom, rgba(148, 163, 184, 0.55) 1px, transparent 1px);
     background-size: 20px 20px;
     border: 1px solid #94a3b8;
-    border-radius: 6px;
+    border-radius: 7px;
     display: flex;
     cursor: grab;
     position: relative;
@@ -489,7 +841,7 @@
 
   .zoom-stage {
     margin: auto;
-    padding: 16px;
+    padding: 38px 16px 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -501,27 +853,34 @@
     background: #e5e7eb;
     border: 1px solid rgba(148, 163, 184, 0.75);
     user-select: none;
+    --cell-px: 18px;
   }
 
   .tile-cell {
     border: 1px solid rgba(148, 163, 184, 0.45);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1px;
     font-weight: 700;
     text-align: center;
-    line-height: 1.04;
-    color: #1e293b;
+    line-height: 1.02;
+    color: #0f172a;
     cursor: pointer;
-    transition: filter 0.1s;
+    transition: filter 0.14s, opacity 0.18s, transform 0.12s;
     padding: 1px;
     overflow: hidden;
   }
 
   .tile-cell:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.05);
     outline: 2px solid #0f172a;
     z-index: 2;
+  }
+
+  .tile-cell:hover .tile-icon {
+    transform: scale(1.2);
   }
 
   .tile-cell.pinned {
@@ -529,15 +888,57 @@
     z-index: 3;
   }
 
+  .tile-grid.has-highlight .tile-cell:not(.highlighted) {
+    opacity: 0.32;
+    filter: grayscale(0.5);
+  }
+
+  .tile-cell.highlighted {
+    animation: tilePulse 1.3s ease-in-out infinite;
+    z-index: 4;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .tile-icon {
+    width: calc(var(--cell-px) * var(--icon-scale, 0.8));
+    height: calc(var(--cell-px) * var(--icon-scale, 0.8));
+    min-width: 10px;
+    min-height: 10px;
+    max-width: 34px;
+    max-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: transform 0.14s ease;
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.25));
+  }
+
+  .tile-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .tile-grid.hide-icons .tile-icon {
+    display: none;
+  }
+
+  .tile-label {
+    pointer-events: none;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
   .tile-inspector {
     width: 100%;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 7px 11px;
     font-size: 0.8rem;
     color: var(--text-secondary);
-    min-height: 42px;
+    min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -545,11 +946,33 @@
     flex-shrink: 0;
   }
 
+  .inspector-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .inspector-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .inspector-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
   .pin-badge {
     font-size: 0.7rem;
     font-weight: 700;
     padding: 3px 8px;
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--accent-dim);
     color: var(--accent);
     cursor: pointer;
@@ -560,21 +983,47 @@
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
-    font-size: 0.72rem;
+    gap: 6px;
+    font-size: 0.71rem;
     color: var(--muted);
     flex-shrink: 0;
   }
 
-  .legend span {
+  .legend-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 3px 8px 3px 6px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    font-size: 0.71rem;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+
+  .legend-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .legend-btn.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .legend-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
   .swatch {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 3px;
     display: inline-block;
     border: 1px solid var(--swatch-border);
@@ -585,7 +1034,7 @@
   .filter-item {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 10px 12px;
   }
 
@@ -606,7 +1055,7 @@
   .route-box {
     background: var(--bg);
     border-left: 3px solid var(--warn);
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 10px 12px;
     font-size: 0.82rem;
     line-height: 1.45;
@@ -705,7 +1154,7 @@
     background: var(--bg);
     border: 1px solid var(--border);
     color: var(--text);
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 9px;
     font-size: 0.82rem;
     resize: none;
@@ -717,11 +1166,11 @@
     border-color: var(--accent);
   }
 
-  /* Mobile / Tablet Install Helper Modal */
+  /* Modals */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.72);
+    background: rgba(2, 6, 23, 0.74);
     display: none;
     align-items: center;
     justify-content: center;
@@ -737,9 +1186,11 @@
     background: var(--panel);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
-    border-radius: 12px;
-    max-width: 440px;
+    border-radius: 14px;
+    max-width: 540px;
     width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -760,18 +1211,26 @@
     gap: 10px;
   }
 
-  .modal-head-title img {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
+  .modal-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     background: var(--panel-alt);
     border: 1px solid var(--border);
-    padding: 3px;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-icon-box svg {
+    width: 100%;
+    height: 100%;
   }
 
   .modal-head h4 {
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.02rem;
     color: var(--accent);
   }
 
@@ -779,25 +1238,91 @@
     background: var(--panel-alt);
     border: 1px solid var(--border);
     color: var(--text);
-    border-radius: 6px;
-    padding: 4px 9px;
+    border-radius: 7px;
+    padding: 5px 10px;
     cursor: pointer;
     font-weight: 700;
   }
 
-  .install-platform {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 0.82rem;
-    line-height: 1.45;
+  .empire-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 9px;
   }
 
-  .install-platform strong {
-    color: var(--blue);
+  .empire-tile {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    color: var(--text);
+    transition: 0.15s;
+  }
+
+  .empire-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .empire-tile.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .empire-tile-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .empire-tile-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .empire-tile-info {
+    min-width: 0;
+    font-size: 0.78rem;
+  }
+
+  .empire-tile-info strong {
     display: block;
-    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 0.84rem;
+  }
+
+  .empire-tile-info span {
+    color: var(--muted);
+    display: block;
+  }
+
+  .confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .btn-danger {
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
   }
 </style>
 </head>
@@ -805,53 +1330,81 @@
 
 <div class="sidebar">
   <div class="brand">
-    <img class="brand-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" alt="S1 Blueprints Icon" />
-    <div>
-      <h1>Schedule 1 Blueprints</h1>
-      <p>NeRdYViKiN $30M+ Empire Guide</p>
+    <button class="brand-icon-btn" id="brandIconBtn" onclick="openEmpireModal()" title="Click for Empire Map & Facility Functions Quick-Jump">
+      <span id="brandIconSlot"></span>
+    </button>
+    <div class="brand-text">
+      <h1 onclick="openEmpireModal()" title="Open Empire Overview">Schedule 1 Blueprints</h1>
+      <button class="brand-sub-btn" id="brandSubBtn" onclick="toggleEmpireStats()" title="Click to toggle total Empire Build Progress & cost">
+        <span class="brand-sub-icon" id="brandSubIconSlot"></span>
+        <span>NeRdYViKiN $30M+ Guide</span>
+      </button>
     </div>
   </div>
+
+  <div class="empire-mini-stats" id="empireMiniStats"></div>
 
   <div class="sidebar-controls">
     <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch between Dark Mode and Light Mode">
       <span id="themeLabel">🌙 Dark Mode</span>
-      <span class="theme-pill" id="themeAction">Turn Off</span>
-    </button>
-
-    <button class="install-toggle" id="installAppBtn" onclick="handleInstallClick()" title="Install as an App on Phone or Tablet">
-      <span>📲 Install App</span>
-      <span class="theme-pill" id="installBadge">Add Shortcut</span>
+      <span class="theme-pill" id="themeAction">Light Mode</span>
     </button>
   </div>
 
   <div class="nav-list" id="navContainer"></div>
-  <button class="reset-btn" onclick="resetProgress()">Reset Checklists to Defaults</button>
+  <button class="reset-btn" onclick="openResetModal()">Reset Checklists to Defaults</button>
 </div>
 
 <div class="main">
   <div class="topbar">
-    <div>
-      <h2 id="title"></h2>
-      <div class="meta" id="subtitle"></div>
+    <div class="topbar-left">
+      <button class="title-icon-btn" id="propTitleIconBtn" onclick="toggleFunctionSpotlight()" title="Click to inspect this place's core function & highlight its stations on the map">
+        <span id="propTitleIconSlot" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></span>
+        <span class="title-icon-dot">★</span>
+      </button>
+      <div>
+        <h2 id="title"></h2>
+        <div class="meta" id="subtitle"></div>
+      </div>
     </div>
     <div class="pills" id="statPills"></div>
   </div>
 
+  <div class="function-spotlight" id="functionSpotlight"></div>
+
   <div class="grid-2 row-blueprint">
     <div class="card">
-      <h3>Floor Layout & Tile Blueprint <span class="tag" id="mapTag">Interactive 2D Grid</span></h3>
+      <h3>
+        <span class="card-title-group">
+          <span class="card-title-icon" id="mapHeaderIcon"></span>
+          <span>Floor Layout &amp; Tile Blueprint</span>
+        </span>
+        <span class="tag" id="mapTag">Interactive 2D Grid</span>
+      </h3>
       <div id="layoutContainer"></div>
     </div>
 
     <div class="card">
-      <h3>Storage Naming & Slot Filters <span class="tag">Clipboard Setup</span></h3>
+      <h3>
+        <span class="card-title-group">
+          <span class="card-title-icon" id="filterHeaderIcon"></span>
+          <span>Storage Naming &amp; Slot Filters</span>
+        </span>
+        <span class="tag">Clipboard Setup</span>
+      </h3>
       <div class="card-scroll" id="filtersContainer"></div>
     </div>
   </div>
 
   <div class="grid-2 row-checklists">
     <div class="card">
-      <h3>Equipment & Quantities <span class="tag">Build Checklist</span></h3>
+      <h3>
+        <span class="card-title-group">
+          <span class="card-title-icon" id="equipHeaderIcon"></span>
+          <span>Equipment &amp; Quantities</span>
+        </span>
+        <span class="tag">Build Checklist</span>
+      </h3>
       <div class="card-scroll">
         <table>
           <thead><tr><th style="width:34px;">✓</th><th>Equipment</th><th style="width:80px;">Qty</th></tr></thead>
@@ -861,10 +1414,16 @@
     </div>
 
     <div class="card">
-      <h3>Stocking Orders & Quantities <span class="tag">Supply Run</span></h3>
+      <h3>
+        <span class="card-title-group">
+          <span class="card-title-icon" id="stockHeaderIcon"></span>
+          <span>Stocking Orders &amp; Quantities</span>
+        </span>
+        <span class="tag">Supply Run</span>
+      </h3>
       <div class="card-scroll">
         <table>
-          <thead><tr><th style="width:34px;">✓</th><th>Item & Vendor</th><th style="width:95px;">Qty</th></tr></thead>
+          <thead><tr><th style="width:34px;">✓</th><th>Item &amp; Vendor</th><th style="width:95px;">Qty</th></tr></thead>
           <tbody id="stockBody"></tbody>
         </table>
       </div>
@@ -873,12 +1432,24 @@
 
   <div class="grid-2 row-operations">
     <div class="card">
-      <h3>Employee Routes & Machine Config <span class="tag">Exact Order</span></h3>
+      <h3>
+        <span class="card-title-group">
+          <span class="card-title-icon" id="routeHeaderIcon"></span>
+          <span>Employee Routes &amp; Machine Config</span>
+        </span>
+        <span class="tag">Exact Order</span>
+      </h3>
       <div class="card-scroll" id="routesContainer"></div>
     </div>
 
     <div class="card">
-      <h3>Video Tips & Personal Notes <span class="tag">Auto-Saved</span></h3>
+      <h3>
+        <span class="card-title-group">
+          <span class="card-title-icon" id="tipsHeaderIcon"></span>
+          <span>Video Tips &amp; Personal Notes</span>
+        </span>
+        <span class="tag">Auto-Saved</span>
+      </h3>
       <div class="card-scroll">
         <ul class="tips" id="tipsList"></ul>
       </div>
@@ -887,122 +1458,119 @@
   </div>
 </div>
 
-<!-- Install Guide Modal for iOS / Android -->
-<div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeInstallModal()">
+<!-- Empire Overview Quick-Jump Modal -->
+<div class="modal-backdrop" id="empireModal" onclick="if(event.target===this) closeEmpireModal()">
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-head-title">
-        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" alt="App Shortcut Icon" />
-        <h4>Install as Mobile / Tablet App</h4>
+        <span class="modal-icon-box" id="empireModalIconSlot"></span>
+        <h4>Empire Map &amp; Facility Functions</h4>
       </div>
-      <button class="modal-close" onclick="closeInstallModal()">✕</button>
+      <button class="modal-close" onclick="closeEmpireModal()">✕</button>
     </div>
-    <div class="install-platform">
-      <strong>iPhone &amp; iPad (Safari)</strong>
-      1. Tap the <b>Share</b> button (square with upward arrow) in Safari's toolbar.<br/>
-      2. Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.
+    <div style="font-size:0.81rem; color:var(--text-secondary);">
+      Click any location below to jump directly to its interactive floor blueprint, station icons, and checklists:
     </div>
-    <div class="install-platform">
-      <strong>Android Phone &amp; Tablet (Chrome / Edge / Samsung Internet)</strong>
-      1. Tap the <b>⋮ Menu</b> icon in the top-right corner.<br/>
-      2. Tap <b>Add to home screen</b> (or <b>Install app</b>) and confirm <b>Install</b>.
+    <div class="empire-grid" id="empireModalGrid"></div>
+  </div>
+</div>
+
+<!-- Custom Reset Confirmation Modal (No native confirm()) -->
+<div class="modal-backdrop" id="resetModal" onclick="if(event.target===this) closeResetModal()">
+  <div class="modal-card" style="max-width: 400px;">
+    <div class="modal-head">
+      <div class="modal-head-title">
+        <h4>Reset All Progress?</h4>
+      </div>
+      <button class="modal-close" onclick="closeResetModal()">✕</button>
     </div>
-    <div style="font-size:0.76rem; color:var(--muted);">
-      Once added, the guide launches full-screen from your Home Screen with its PNG map shortcut icon and keeps your checklist progress saved on your device.
+    <div style="font-size:0.84rem; color:var(--text-secondary); line-height:1.45;">
+      This will clear all checked equipment items, supply orders, and personal notes across all 7 properties.
+    </div>
+    <div class="confirm-actions">
+      <button class="zoom-btn" onclick="closeResetModal()">Cancel</button>
+      <button class="btn-danger" onclick="confirmResetProgress()">Reset Everything</button>
     </div>
   </div>
 </div>
 
 <script>
-/* Free Online Open-Source PNG Icon (OpenMoji CC BY-SA 4.0 via jsDelivr CDN) */
-const APP_ICON_PNG_URL = "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png";
+/* Crisp Custom Vector Icons Mapped by Place & Station Function */
+const ICONS = {
+  guideMap: `<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`,
+  money: `<svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+  video: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 16 12 10 15 10 9" fill="#38bdf8"/></svg>`,
+  clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>`,
+  wrench: `<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+  cart: `<svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+  compass: `<svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#f59e0b"/></svg>`,
+  bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
 
-function initPWA() {
-  try {
-    const appleIconEl = document.getElementById("appleTouchIcon");
-    const faviconEl = document.getElementById("appFavicon");
-    if (appleIconEl) appleIconEl.href = APP_ICON_PNG_URL;
-    if (faviconEl) faviconEl.href = APP_ICON_PNG_URL;
+  /* Place Function Icons */
+  boost: `<svg viewBox="0 0 24 24" fill="#facc15" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  weed: `<svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-4.5 0-8-2.5-8-6 3.5 0 6.5 1.5 8 4 1.5-2.5 4.5-4 8-4 0 3.5-3.5 6-8 6z" fill="#22c55e"/><path d="M12 11c-2.5-2-3-5.5-1-8 2 2.5 2.5 6 1 8z" fill="#4ade80"/></svg>`,
+  shroom: `<svg viewBox="0 0 24 24" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0H4z" fill="#ef4444"/><path d="M9 13v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-6" fill="#fef3c7"/><circle cx="9" cy="9" r="1" fill="#ffffff" stroke="none"/><circle cx="14.5" cy="9.5" r="1.2" fill="#ffffff" stroke="none"/></svg>`,
+  meth: `<svg viewBox="0 0 24 24" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/><polyline points="2 9 12 13 22 9" fill="none"/><line x1="12" y1="13" x2="12" y2="21"/></svg>`,
+  cocaine: `<svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20V8l-6 4V8l-6 4V4H2v16z" fill="#f472b6"/><rect x="6" y="14" width="3" height="3" fill="#ffffff"/><rect x="12" y="14" width="3" height="3" fill="#ffffff"/></svg>`,
+  mixingHub: `<svg viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.72 18.5A2 2 0 0 0 6.45 21h11.1a2 2 0 0 0 1.73-2.5L14 9.31V2" fill="#93c5fd"/><line x1="8" y1="2" x2="16" y2="2"/><line x1="6.5" y1="15" x2="17.5" y2="15"/></svg>`,
+  empire: `<svg viewBox="0 0 24 24" fill="#f59e0b" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/><line x1="3" y1="21" x2="21" y2="21"/></svg>`,
 
-    const baseUrl = window.location.origin + window.location.pathname;
-    const scopeUrl = baseUrl.replace(/[^/]*$/, "");
+  /* Station & Map Tile Function Icons */
+  pot: `<svg viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h10l-1.5 7h-7L7 14z" fill="#b45309"/><path d="M12 14V8"/><path d="M12 10c-3 0-5-2-5-4.5 2.5 0 4.5 1.2 5 3.5" fill="#10b981"/><path d="M12 9c3 0 5-2 5-4.5-2.5 0-4.5 1.2-5 3.5" fill="#34d399"/></svg>`,
+  sprinkler: `<svg viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.5 4.2-6 7.1-6 10.5a6 6 0 0 0 12 0c0-3.4-2.5-6.3-6-10.5z" fill="#38bdf8"/></svg>`,
+  drying: `<svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/><path d="M8 6v4M16 6v4M12 12v4" stroke="#16a34a"/></svg>`,
+  ac: `<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`,
+  coldAc: `<svg viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>`,
+  mixer: `<svg viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3" fill="#60a5fa"/></svg>`,
+  chem: `<svg viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" fill="#93c5fd"/></svg>`,
+  spawn: `<svg viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" fill="#c7d2fe"/><circle cx="10" cy="10" r="1.5" fill="#4338ca"/><circle cx="14.5" cy="13.5" r="1.5" fill="#4338ca"/></svg>`,
+  oven: `<svg viewBox="0 0 24 24" fill="none" stroke="#991b1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 2 2 2 2s-.5-4 1-7z" fill="#f97316"/></svg>`,
+  cauldron: `<svg viewBox="0 0 24 24" fill="none" stroke="#831843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16a7 7 0 0 1-14 0H4z" fill="#ec4899"/><path d="M8 6c0-1.5 1-2 1-3M12 6c0-1.5 1-2 1-3M16 6c0-1.5 1-2 1-3"/></svg>`,
+  press: `<svg viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4" rx="1" fill="#fb923c"/><rect x="4" y="16" width="16" height="4" rx="1" fill="#fb923c"/><line x1="12" y1="8" x2="12" y2="16"/><polyline points="9 13 12 16 15 13"/></svg>`,
+  pack: `<svg viewBox="0 0 24 24" fill="none" stroke="#854d0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z" fill="#fde047"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>`,
+  storage: `<svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2" fill="#cbd5e1"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="10" y1="7.5" x2="14" y2="7.5"/><line x1="10" y1="16.5" x2="14" y2="16.5"/></svg>`,
+  locker: `<svg viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2" fill="#94a3b8"/><line x1="10" y1="7" x2="14" y2="7"/><line x1="10" y1="10" x2="14" y2="10"/><circle cx="15" cy="14" r="1" fill="#1e293b"/></svg>`,
+  loadingBay: `<svg viewBox="0 0 24 24" fill="none" stroke="#854d0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="10" rx="1" fill="#facc15"/><polygon points="15 10 20 10 22 13 22 16 15 16 15 10" fill="#fde047"/><circle cx="6.5" cy="17.5" r="2" fill="#1e293b"/><circle cx="18.5" cy="17.5" r="2" fill="#1e293b"/></svg>`,
+  door: `<svg viewBox="0 0 24 24" fill="none" stroke="#713f12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1" fill="#fef08a"/><circle cx="15" cy="12" r="1.2" fill="#713f12"/></svg>`,
+  window: `<svg viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" fill="#bae6fd"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`
+};
 
-    const manifest = {
-      name: "Schedule 1 Blueprints",
-      short_name: "S1 Blueprints",
-      description: "Interactive floor plans, storage filters, equipment checklists, and worker routes for Schedule 1.",
-      start_url: baseUrl,
-      scope: scopeUrl || "/",
-      display: "standalone",
-      orientation: "any",
-      background_color: "#0b1120",
-      theme_color: "#10b981",
-      icons: [
-        {
-          src: APP_ICON_PNG_URL,
-          sizes: "618x618",
-          type: "image/png",
-          purpose: "any maskable"
-        }
-      ]
-    };
-
-    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-    const manifestUrl = URL.createObjectURL(blob);
-    const manifestEl = document.getElementById("appManifest");
-    if (manifestEl) manifestEl.href = manifestUrl;
-  } catch (err) {
-    console.warn("PWA setup skipped:", err);
-  }
+function getIconSvg(key) {
+  return ICONS[key] || ICONS.guideMap;
 }
 
-let deferredInstallPrompt = null;
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const badge = document.getElementById("installBadge");
-  if (badge) badge.textContent = "Install Now";
-});
-
-window.addEventListener("appinstalled", () => {
-  deferredInstallPrompt = null;
-  const btn = document.getElementById("installAppBtn");
-  if (btn) btn.style.display = "none";
-});
-
-function handleInstallClick() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.finally(() => {
-      deferredInstallPrompt = null;
-    });
-    return;
-  }
-  const modal = document.getElementById("installModal");
-  if (modal) modal.classList.add("open");
+function detectTileFunction(it, propId) {
+  if (it.fn) return it.fn;
+  const raw = `${it.label || ""} ${it.info || ""}`.toLowerCase();
+  if (raw.includes("loading bay")) return "loadingBay";
+  if (raw.includes("mushroom")) return "shroom";
+  if (raw.includes("spore")) return "spawn";
+  if (raw.includes("air pot") || raw.includes("moisture-preserving") || raw.includes("pot")) return "pot";
+  if (raw.includes("sprinkler")) return "sprinkler";
+  if (raw.includes("drying")) return "drying";
+  if (raw.includes("ac unit") || raw.includes("ac<br>")) return propId === "storage" ? "coldAc" : "ac";
+  if (raw.includes("chemistry")) return "chem";
+  if (raw.includes("cauldron")) return "cauldron";
+  if (raw.includes("lab oven") || raw.includes("oven")) return "oven";
+  if (raw.includes("mixing") || raw.includes("banana") || raw.includes("cuke") || raw.includes("horse") || raw.includes("bean")) return "mixer";
+  if (raw.includes("brick")) return "press";
+  if (raw.includes("packaging") || raw.includes("packing")) return "pack";
+  if (raw.includes("locker")) return "locker";
+  if (raw.includes("door") || raw.includes("entrance") || raw.includes("shutter")) return "door";
+  if (raw.includes("window") || raw.includes("vent")) return "window";
+  if (raw.includes("storage") || raw.includes("closet") || raw.includes("supplies") || raw.includes("soil") || raw.includes("seed") || raw.includes("coca") || raw.includes("gas") || raw.includes("pgr") || raw.includes("baggies") || raw.includes("jars") || raw.includes("station a") || raw.includes("station b") || raw.includes("station c")) return "storage";
+  return null;
 }
-
-function closeInstallModal() {
-  const modal = document.getElementById("installModal");
-  if (modal) modal.classList.remove("open");
-}
-
-/* Hide install button if already launched in standalone app mode */
-if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
-  window.addEventListener("DOMContentLoaded", () => {
-    const btn = document.getElementById("installAppBtn");
-    if (btn) btn.style.display = "none";
-  });
-}
-
-initPWA();
 
 const PROPERTIES = [
   {
     id: "motel",
     name: "1. Motel Room",
-    timestamp: "01:35 – 07:30 | Base of Operations (50% Employee Productivity Mix)",
+    iconKey: "boost",
+    chapterTime: "01:35 – 07:30",
+    chapterDesc: "Base of Operations (50% Employee Productivity Mix)",
+    pipeline: "OG Kush + Mega Bean → Energy Drink → Banana → Cuke = +50% Worker Boost Baggies",
+    primaryFns: ["pot", "sprinkler", "mixer", "press"],
     cost: "$10,700",
     staffSummary: "0 Staff (Manual Loop)",
     role: "Employee Boost Mix",
@@ -1012,14 +1580,13 @@ const PROPERTIES = [
       cellPx: 24,
       defaultZoom: 1.0,
       legend: [
-        { color: "#a7f3d0", label: "Air Pot Setup (2×2)" },
-        { color: "#7dd3fc", label: "Big Sprinkler (2×2)" },
-        { color: "#93c5fd", label: "Mixing Station Mk2 (4×2)" },
-        { color: "#fed7aa", label: "Brick Press / Packing Mk2 (2×2)" },
-        { color: "#9ca3af", label: "Huge / Large Closet" },
-        { color: "#d1d5db", label: "Small Closet" },
-        { color: "#fde047", label: "Entrance Door" },
-        { color: "#38bdf8", label: "Window" }
+        { color: "#a7f3d0", label: "Air Pot Setup (2×2)", fn: "pot" },
+        { color: "#7dd3fc", label: "Big Sprinkler (2×2)", fn: "sprinkler" },
+        { color: "#93c5fd", label: "Mixing Station Mk2 (4×2)", fn: "mixer" },
+        { color: "#fed7aa", label: "Brick Press / Packing Mk2 (2×2)", fn: "press" },
+        { color: "#9ca3af", label: "Storage Closets", fn: "storage" },
+        { color: "#fde047", label: "Entrance Door", fn: "door" },
+        { color: "#38bdf8", label: "Window", fn: "window" }
       ],
       walls: [
         ...Array.from({length: 15}, (_, i) => [1 + i, 1]),
@@ -1031,26 +1598,26 @@ const PROPERTIES = [
         [12, 8], [13, 8], [14, 8]
       ],
       specialTiles: [
-        { x: 1, y: 3, w: 1, h: 2, color: "#fde047", info: "Entrance Doorway (3 wall-mounted shelves placed above this door)." },
-        { x: 2, y: 3, w: 2, h: 3, color: "#fde047", info: "Entrance Door Clearance — keep unobstructed." },
-        { x: 9, y: 8, w: 3, h: 1, color: "#38bdf8", info: "Motel Window — mount 1 wall shelf directly above this window." }
+        { x: 1, y: 3, w: 1, h: 2, color: "#fde047", fn: "door", info: "Entrance Doorway (3 wall-mounted shelves placed above this door)." },
+        { x: 2, y: 3, w: 2, h: 3, color: "#fde047", fn: "door", info: "Entrance Door Clearance — keep unobstructed." },
+        { x: 9, y: 8, w: 3, h: 1, color: "#38bdf8", fn: "window", info: "Motel Window — mount 1 wall shelf directly above this window." }
       ],
       items: [
         { x: 2, y: 2, w: 4, h: 1, color: "#9ca3af", label: "Storage", info: "Large Storage Closet #2 (4×1) — stores seeds, soil, fertilizer, or finished baggies." },
         { x: 6, y: 2, w: 2, h: 1, color: "#d1d5db", label: "Storage", info: "Small Storage Closet (2×1) — stores extra supplies/baggies." },
-        { x: 9, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #1 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 11, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #2 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 13, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #3 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 9, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #4 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 11, y: 4, w: 2, h: 2, color: "#7dd3fc", label: "Big<br>Sprinkler", info: "Big Sprinkler (2×2) — waters all 8 surrounding Air Pots simultaneously; swap out for AC Unit after watering." },
-        { x: 13, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #5 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 9, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #6 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 11, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #7 (2×2) + Full-Spectrum Light + Suspension Rack above." },
-        { x: 13, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #8 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 9, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #1 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 11, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #2 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 13, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #3 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 9, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #4 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 11, y: 4, w: 2, h: 2, color: "#7dd3fc", label: "Sprinkler", info: "Big Sprinkler (2×2) — waters all 8 surrounding Air Pots simultaneously; swap out for AC Unit after watering." },
+        { x: 13, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #5 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 9, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #6 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 11, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #7 (2×2) + Full-Spectrum Light + Suspension Rack above." },
+        { x: 13, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #8 (2×2) + Full-Spectrum Light + Suspension Rack above." },
         { x: 1, y: 6, w: 1, h: 4, color: "#9ca3af", label: "Storage", info: "Large Storage Closet #1 (1×4) — tucked behind the vertical Huge Storage Closet, poking out by 1 space." },
         { x: 2, y: 6, w: 2, h: 2, color: "#fed7aa", label: "Brick<br>Press", info: "Packing Station Mk2 / Brick Press (2×2) — use Packing Station Mk2 for Employee Mix baggies, or Brick Press for extra income." },
         { x: 2, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #2 (2×4) — elevated mixing ingredients closet (jump & crouch on Packing Station to reach)." },
-        { x: 4, y: 8, w: 4, h: 2, color: "#93c5fd", label: "Mixing Station<br>Mk2", info: "Mixing Station Mk2 (4×2) — mix in exact order: Mega Bean → Energy Drink → Banana → Cuke." },
+        { x: 4, y: 8, w: 4, h: 2, color: "#93c5fd", label: "Mixing Mk2", info: "Mixing Station Mk2 (4×2) — mix in exact order: Mega Bean → Energy Drink → Banana → Cuke." },
         { x: 4, y: 10, w: 4, h: 2, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #1 (4×2) — directly behind Mixing Station Mk2." }
       ]
     },
@@ -1116,7 +1683,11 @@ const PROPERTIES = [
   {
     id: "sweatshop",
     name: "2. Sweatshop",
-    timestamp: "07:32 – 10:36 | Automated Granddaddy Purple Farm",
+    iconKey: "weed",
+    chapterTime: "07:32 – 10:36",
+    chapterDesc: "Automated Granddaddy Purple Farm",
+    pipeline: "3 Air Pots (GDP Seeds) → Supplies A → 5 Drying Racks (Heavenly) → Mass Storage → Haul to Barn",
+    primaryFns: ["pot", "drying"],
     cost: "$10,480",
     staffSummary: "1 Botanist",
     role: "GDP Weed Supply",
@@ -1126,12 +1697,12 @@ const PROPERTIES = [
       cellPx: 20,
       defaultZoom: 0.9,
       legend: [
-        { color: "#a7f3d0", label: "Air Pot Setup (2×2)" },
-        { color: "#f8fafc", label: "Drying Rack (2×3) / AC Unit (2×2)" },
-        { color: "#9ca3af", label: "Huge Storage Closet (2×4)" },
-        { color: "#94a3b8", label: "Locker (1×3)" },
-        { color: "#fde047", label: "Entrance Door" },
-        { color: "#38bdf8", label: "Window" }
+        { color: "#a7f3d0", label: "Air Pot Setup (2×2)", fn: "pot" },
+        { color: "#f8fafc", label: "Drying Rack (2×3)", fn: "drying" },
+        { color: "#e0f2fe", label: "AC Unit (2×2)", fn: "ac" },
+        { color: "#9ca3af", label: "Huge Storage Closet", fn: "storage" },
+        { color: "#94a3b8", label: "Locker (1×3)", fn: "locker" },
+        { color: "#fde047", label: "Entrance Door", fn: "door" }
       ],
       walls: [
         ...Array.from({length: 14}, (_, i) => [1 + i, 1]),
@@ -1142,26 +1713,26 @@ const PROPERTIES = [
         ...Array.from({length: 16}, (_, i) => [14, 4 + i])
       ],
       specialTiles: [
-        { x: 12, y: 2, w: 3, h: 2, color: "#fde047", info: "Sweatshop Entrance Doorway — keep clear for entry and van loading." },
-        { x: 12, y: 4, w: 2, h: 1, color: "#fde047", info: "Entrance Clearance Tile." },
-        { x: 12, y: 12, w: 2, h: 2, color: "#38bdf8", info: "Sweatshop Window — sits directly below Mass Storage Huge Closet." }
+        { x: 12, y: 2, w: 3, h: 2, color: "#fde047", fn: "door", info: "Sweatshop Entrance Doorway — keep clear for entry and van loading." },
+        { x: 12, y: 4, w: 2, h: 1, color: "#fde047", fn: "door", info: "Entrance Clearance Tile." },
+        { x: 12, y: 12, w: 2, h: 2, color: "#38bdf8", fn: "window", info: "Sweatshop Window — sits directly below Mass Storage Huge Closet." }
       ],
       items: [
-        { x: 2, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Drying Rack #1 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
-        { x: 4, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Drying Rack #2 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
-        { x: 6, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Drying Rack #3 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
-        { x: 8, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Drying Rack #4 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
-        { x: 2, y: 5, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit #1 (2×2) — climate control for drying & storage zone." },
-        { x: 6, y: 5, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit #2 (2×2) — climate control for drying & storage zone." },
-        { x: 8, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Drying Rack #5 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
+        { x: 2, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Drying Rack #1 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
+        { x: 4, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Drying Rack #2 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
+        { x: 6, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Drying Rack #3 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
+        { x: 8, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Drying Rack #4 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
+        { x: 2, y: 5, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit #1 (2×2) — climate control for drying & storage zone." },
+        { x: 6, y: 5, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit #2 (2×2) — climate control for drying & storage zone." },
+        { x: 8, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Drying Rack #5 (2×3) — Heavenly Quality threshold 20 → Destination: Mass Storage." },
         { x: 13, y: 5, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: "Botanist Locker (1×3) — flush against right wall below entrance; give 20 baggies of Employee Mix first." },
-        { x: 12, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #3: 'Mass Storage' (2×4) — No filter; collects finished Heavenly dried buds for transport." },
-        { x: 2, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #1: 'Supplies A' (2×4) — 4 slots GDP Bud | 4 slots Extra Long Life Soil | 12 slots GDP Seeds." },
-        { x: 4, y: 10, w: 4, h: 2, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #2: 'Supplies B' (4×2) — Filtered for Extra Long Life Soil + Granddaddy Purple Seeds only." },
-        { x: 10, y: 16, w: 2, h: 2, color: "#a7f3d0", label: "Air<br>Pot", info: "Air Pot #1 (2×2) + Full-Spectrum Light + Suspension Rack → Seed: GDP, Destination: Supplies A." },
-        { x: 8, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Air<br>Pot", info: "Air Pot #2 (2×2) + Full-Spectrum Light + Suspension Rack → Seed: GDP, Destination: Supplies A." },
-        { x: 10, y: 18, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit #3 (2×2) — centered between the 3 Air Pots in the grow alcove." },
-        { x: 12, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Air<br>Pot", info: "Air Pot #3 (2×2) + Full-Spectrum Light + Suspension Rack → Seed: GDP, Destination: Supplies A." }
+        { x: 12, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Mass", info: "Huge Storage Closet #3: 'Mass Storage' (2×4) — No filter; collects finished Heavenly dried buds for transport." },
+        { x: 2, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Sup A", info: "Huge Storage Closet #1: 'Supplies A' (2×4) — 4 slots GDP Bud | 4 slots Extra Long Life Soil | 12 slots GDP Seeds." },
+        { x: 4, y: 10, w: 4, h: 2, color: "#9ca3af", label: "Supplies B", info: "Huge Storage Closet #2: 'Supplies B' (4×2) — Filtered for Extra Long Life Soil + Granddaddy Purple Seeds only." },
+        { x: 10, y: 16, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #1 (2×2) + Full-Spectrum Light + Suspension Rack → Seed: GDP, Destination: Supplies A." },
+        { x: 8, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #2 (2×2) + Full-Spectrum Light + Suspension Rack → Seed: GDP, Destination: Supplies A." },
+        { x: 10, y: 18, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit #3 (2×2) — centered between the 3 Air Pots in the grow alcove." },
+        { x: 12, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot", info: "Air Pot #3 (2×2) + Full-Spectrum Light + Suspension Rack → Seed: GDP, Destination: Supplies A." }
       ]
     },
     filters: [
@@ -1209,7 +1780,11 @@ const PROPERTIES = [
   {
     id: "storage",
     name: "3. Storage Unit",
-    timestamp: "10:37 – 15:30 | Automated Heavenly Shroom Lab",
+    iconKey: "shroom",
+    chapterTime: "10:37 – 15:30",
+    chapterDesc: "Automated Heavenly Shroom Lab",
+    pipeline: "Spore Spawn Station + 5 Mushroom Beds (COLD AC!) → 10 Drying Racks → Finished Storage → Barn",
+    primaryFns: ["shroom", "spawn", "coldAc"],
     cost: "$16,000",
     staffSummary: "2 Botanists, 1 Handler",
     role: "Heavenly Shrooms",
@@ -1219,13 +1794,13 @@ const PROPERTIES = [
       cellPx: 19,
       defaultZoom: 0.75,
       legend: [
-        { color: "#cbd5e1", label: "Mushroom Bed (2×2)" },
-        { color: "#f8fafc", label: "Drying Rack (2×3) / Cold AC (2×2)" },
-        { color: "#93c5fd", label: "Spore Spawn Station (4×2)" },
-        { color: "#9ca3af", label: "Huge / Large Closet" },
-        { color: "#d1d5db", label: "Small Closet (2×1)" },
-        { color: "#94a3b8", label: "Locker (1×3 / 3×1)" },
-        { color: "#fde047", label: "Shutter Door & Loading Bay" }
+        { color: "#cbd5e1", label: "Mushroom Bed (2×2)", fn: "shroom" },
+        { color: "#93c5fd", label: "Spore Spawn Station (4×2)", fn: "spawn" },
+        { color: "#e0f2fe", label: "Cold AC Unit (2×2)", fn: "coldAc" },
+        { color: "#f8fafc", label: "Drying Rack (2×3)", fn: "drying" },
+        { color: "#9ca3af", label: "Storage Closets", fn: "storage" },
+        { color: "#94a3b8", label: "Lockers", fn: "locker" },
+        { color: "#fde047", label: "Loading Bay", fn: "loadingBay" }
       ],
       walls: [
         ...Array.from({length: 12}, (_, i) => [1 + i, 1]),
@@ -1236,37 +1811,37 @@ const PROPERTIES = [
         [7, 20], [10, 20], [11, 20], [10, 21]
       ],
       specialTiles: [
-        { x: 8, y: 20, w: 2, h: 2, color: "#fde047", info: "Shutter Entrance Doorway (2×2) — directly aligned with the Loading Bay outside." },
-        { x: 10, y: 19, w: 1, h: 1, color: "#38bdf8", info: "Wall Vent / Window Tile right below Finished Storage." },
-        { x: 3, y: 23, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Loading Bay (3×5) — Handler 1 unloads Spore Syringes, Grain Bags, and Mushroom Substrate from here." }
+        { x: 8, y: 20, w: 2, h: 2, color: "#fde047", fn: "door", info: "Shutter Entrance Doorway (2×2) — directly aligned with the Loading Bay outside." },
+        { x: 10, y: 19, w: 1, h: 1, color: "#38bdf8", fn: "window", info: "Wall Vent / Window Tile right below Finished Storage." },
+        { x: 3, y: 23, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Loading<br>Bay", info: "Loading Bay (3×5) — Handler 1 unloads Spore Syringes, Grain Bags, and Mushroom Substrate from here." }
       ],
       items: [
-        { x: 2, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Left Drying Rack #1 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 2, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Left Drying Rack #2 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 2, y: 8, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Left Drying Rack #3 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 4, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Left Drying Rack #4 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 4, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Left Drying Rack #5 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 6, y: 2, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit #1 (2×2) — SET TO COLD! Keeps the shroom drying & spawn zone chilled." },
-        { x: 6, y: 4, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #2: 'Spawn Supplies' (2×4) — Top row: Spore Syringe | Bottom row: Grain Bag." },
-        { x: 6, y: 8, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit #2 (2×2) — SET TO COLD! Placed directly behind the Spore Spawn Station." },
-        { x: 8, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Right Drying Rack #1 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 8, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Right Drying Rack #2 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 10, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Right Drying Rack #3 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 10, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Right Drying Rack #4 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 10, y: 8, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Right Drying Rack #5 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
-        { x: 2, y: 11, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #1: 'Supplies Closet' (2×4) — 8 Mushroom Substrate | 8 Shroom Spawn | 4 Shrooms. Leave 1-tile gap below for Botanists." },
-        { x: 6, y: 11, w: 4, h: 2, color: "#93c5fd", label: "Spore<br>Spawn<br>Station", info: "Spore Spawn Station (4×2) — Outputs Shroom Spawn → Supplies Closet. Assign to Botanist 2 FIRST before beds/racks!" },
-        { x: 10, y: 11, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: "Botanist 2 Locker (1×3) — keep 1-tile access gap below." },
-        { x: 11, y: 11, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: "Handler Locker (1×3) — placed flush against the upper-right wall." },
-        { x: 10, y: 15, w: 1, h: 4, color: "#9ca3af", label: "Storage", info: "Large Storage Closet: 'Finished Storage' (1×4) — collects Heavenly dried shrooms for transport to Barn." },
-        { x: 2, y: 16, w: 2, h: 2, color: "#cbd5e1", label: "Mushroom<br>Bed", info: "Mushroom Bed #1 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
-        { x: 4, y: 16, w: 2, h: 2, color: "#cbd5e1", label: "Mushroom<br>Bed", info: "Mushroom Bed #2 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
-        { x: 6, y: 16, w: 2, h: 2, color: "#cbd5e1", label: "Mushroom<br>Bed", info: "Mushroom Bed #3 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
-        { x: 2, y: 18, w: 2, h: 2, color: "#cbd5e1", label: "Mushroom<br>Bed", info: "Mushroom Bed #4 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
-        { x: 4, y: 18, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit #3 (2×2) — CRITICAL: Set to COLD, not hot, or shrooms stop growing!" },
-        { x: 6, y: 18, w: 2, h: 2, color: "#cbd5e1", label: "Mushroom<br>Bed", info: "Mushroom Bed #5 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
+        { x: 2, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Left Drying Rack #1 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 2, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Left Drying Rack #2 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 2, y: 8, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Left Drying Rack #3 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 4, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Left Drying Rack #4 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 4, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Left Drying Rack #5 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 6, y: 2, w: 2, h: 2, color: "#e0f2fe", label: "Cold AC", info: "AC Unit #1 (2×2) — SET TO COLD! Keeps the shroom drying & spawn zone chilled." },
+        { x: 6, y: 4, w: 2, h: 4, color: "#9ca3af", label: "Spawn", fn: "storage", info: "Huge Storage Closet #2: 'Spawn Supplies' (2×4) — Top row: Spore Syringe | Bottom row: Grain Bag." },
+        { x: 6, y: 8, w: 2, h: 2, color: "#e0f2fe", label: "Cold AC", info: "AC Unit #2 (2×2) — SET TO COLD! Placed directly behind the Spore Spawn Station." },
+        { x: 8, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Right Drying Rack #1 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 8, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Right Drying Rack #2 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 10, y: 2, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Right Drying Rack #3 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 10, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Right Drying Rack #4 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 10, y: 8, w: 2, h: 3, color: "#f8fafc", label: "Drying", info: "Right Drying Rack #5 (2×3) — Heavenly Quality threshold 20 → Destination: Finished Storage." },
+        { x: 2, y: 11, w: 2, h: 4, color: "#9ca3af", label: "Supplies", info: "Huge Storage Closet #1: 'Supplies Closet' (2×4) — 8 Mushroom Substrate | 8 Shroom Spawn | 4 Shrooms. Leave 1-tile gap below for Botanists." },
+        { x: 6, y: 11, w: 4, h: 2, color: "#93c5fd", label: "Spore Spawn", info: "Spore Spawn Station (4×2) — Outputs Shroom Spawn → Supplies Closet. Assign to Botanist 2 FIRST before beds/racks!" },
+        { x: 10, y: 11, w: 1, h: 3, color: "#94a3b8", label: "Lock", info: "Botanist 2 Locker (1×3) — keep 1-tile access gap below." },
+        { x: 11, y: 11, w: 1, h: 3, color: "#94a3b8", label: "Lock", info: "Handler Locker (1×3) — placed flush against the upper-right wall." },
+        { x: 10, y: 15, w: 1, h: 4, color: "#9ca3af", label: "Done", info: "Large Storage Closet: 'Finished Storage' (1×4) — collects Heavenly dried shrooms for transport to Barn." },
+        { x: 2, y: 16, w: 2, h: 2, color: "#cbd5e1", label: "Bed", info: "Mushroom Bed #1 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
+        { x: 4, y: 16, w: 2, h: 2, color: "#cbd5e1", label: "Bed", info: "Mushroom Bed #2 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
+        { x: 6, y: 16, w: 2, h: 2, color: "#cbd5e1", label: "Bed", info: "Mushroom Bed #3 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
+        { x: 2, y: 18, w: 2, h: 2, color: "#cbd5e1", label: "Bed", info: "Mushroom Bed #4 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
+        { x: 4, y: 18, w: 2, h: 2, color: "#e0f2fe", label: "Cold AC", info: "AC Unit #3 (2×2) — CRITICAL: Set to COLD, not hot, or shrooms stop growing!" },
+        { x: 6, y: 18, w: 2, h: 2, color: "#cbd5e1", label: "Bed", info: "Mushroom Bed #5 (2×2) — Select Shroom Spawn → Destination: Supplies Closet." },
         { x: 2, y: 20, w: 3, h: 1, color: "#94a3b8", label: "Locker", info: "Botanist 1 Locker (3×1) — placed horizontally along the front shutter wall." },
-        { x: 5, y: 20, w: 2, h: 1, color: "#d1d5db", label: "Storage", info: "Small Storage Closet: 'Overflow Storage' (2×1) — no filter needed; optional overflow from Finished Storage." }
+        { x: 5, y: 20, w: 2, h: 1, color: "#d1d5db", label: "Over", info: "Small Storage Closet: 'Overflow Storage' (2×1) — no filter needed; optional overflow from Finished Storage." }
       ]
     },
     filters: [
@@ -1334,7 +1909,11 @@ const PROPERTIES = [
   {
     id: "bungalow",
     name: "4. Bungalow",
-    timestamp: "15:31 – 22:55 | Automated Crystal Meth Lab",
+    iconKey: "meth",
+    chapterTime: "15:31 – 22:55",
+    chapterDesc: "Automated Crystal Meth Lab",
+    pipeline: "High-Quality Pseudo + Phosphorus + Acid → 6 Chemistry Stations → 6 Paired Lab Ovens → Dry Storage A/B",
+    primaryFns: ["chem", "oven"],
     cost: "$22,850",
     staffSummary: "3 Chemists, 2 Handlers",
     role: "Crystal Meth Lab",
@@ -1344,12 +1923,11 @@ const PROPERTIES = [
       cellPx: 19,
       defaultZoom: 0.85,
       legend: [
-        { color: "#93c5fd", label: "Chemistry Station (4×2)" },
-        { color: "#fca5a5", label: "Lab Oven (4×2)" },
-        { color: "#9ca3af", label: "Huge Storage Closet (4×2 / 2×4)" },
-        { color: "#94a3b8", label: "Locker (3×1)" },
-        { color: "#fde047", label: "Doorways & Loading Bay" },
-        { color: "#38bdf8", label: "Kitchen / Bath Counter Zone" }
+        { color: "#93c5fd", label: "Chemistry Station (4×2)", fn: "chem" },
+        { color: "#fca5a5", label: "Lab Oven (4×2)", fn: "oven" },
+        { color: "#9ca3af", label: "Huge Storage Closet", fn: "storage" },
+        { color: "#94a3b8", label: "Lockers (5)", fn: "locker" },
+        { color: "#fde047", label: "Loading Bay", fn: "loadingBay" }
       ],
       walls: [
         ...Array.from({length: 13}, (_, i) => [1 + i, 1]),
@@ -1364,10 +1942,10 @@ const PROPERTIES = [
         ...Array.from({length: 4}, (_, i) => [22 + i, 25])
       ],
       specialTiles: [
-        { x: 19, y: 5, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Bungalow Loading Bay (3×5) — Handlers 1 & 2 unload High-Quality Pseudo, Phosphorus, and Acid from here." },
-        { x: 7, y: 11, w: 2, h: 4, color: "#fde047", info: "Interior Doorway (2×4) — connects the 5-Locker Bedroom to the Main Lab." },
-        { x: 16, y: 12, w: 2, h: 3, color: "#fde047", info: "Main Exterior Entrance Doorway (2×3) — aligned with the Loading Bay outside." },
-        { x: 20, y: 25, w: 2, h: 1, color: "#fde047", info: "Rear Doorway (2×1)." },
+        { x: 19, y: 5, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Loading<br>Bay", info: "Bungalow Loading Bay (3×5) — Handlers 1 & 2 unload High-Quality Pseudo, Phosphorus, and Acid from here." },
+        { x: 7, y: 11, w: 2, h: 4, color: "#fde047", fn: "door", info: "Interior Doorway (2×4) — connects the 5-Locker Bedroom to the Main Lab." },
+        { x: 16, y: 12, w: 2, h: 3, color: "#fde047", fn: "door", info: "Main Exterior Entrance Doorway (2×3) — aligned with the Loading Bay outside." },
+        { x: 20, y: 25, w: 2, h: 1, color: "#fde047", fn: "door", info: "Rear Doorway (2×1)." },
         { x: 2, y: 20, w: 2, h: 3, color: "#38bdf8", info: "Bungalow Bathroom / Counter Zone (2×3 vertical arm)." },
         { x: 2, y: 23, w: 8, h: 2, color: "#38bdf8", info: "Bungalow Counter / Fixture Zone (8×2 bottom arm)." }
       ],
@@ -1378,19 +1956,19 @@ const PROPERTIES = [
         { x: 2, y: 11, w: 3, h: 1, color: "#94a3b8", label: "Locker", info: "Locker #4 (Handler 1) — Give 20 baggies of Employee Mix first." },
         { x: 2, y: 12, w: 3, h: 1, color: "#94a3b8", label: "Locker", info: "Locker #5 (Handler 2) — Give 20 baggies of Employee Mix first." },
         { x: 2, y: 13, w: 4, h: 2, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #1: 'Storage' (4×2) — No filter; holds bulk incoming Pseudo, Phosphorus, and Acid." },
-        { x: 2, y: 15, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #2: 'Supplies' (2×4) — 6 High-Quality Pseudo | 6 Phosphorus | 6 Acid | 2 All Three Types." },
+        { x: 2, y: 15, w: 2, h: 4, color: "#9ca3af", label: "Supplies", info: "Huge Storage Closet #2: 'Supplies' (2×4) — 6 High-Quality Pseudo | 6 Phosphorus | 6 Acid | 2 All Three Types." },
         { x: 10, y: 13, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #1 (4×2) — Paired 1-to-1 with Chemistry Station; outputs cooked crystal to Dry Storage A." },
         { x: 18, y: 13, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #2 (4×2) — Paired 1-to-1 with Chemistry Station; outputs cooked crystal to Dry Storage A." },
         { x: 22, y: 13, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #3 (4×2) — Paired 1-to-1 with Chemistry Station; outputs cooked crystal to Dry Storage A." },
-        { x: 10, y: 17, w: 4, h: 2, color: "#93c5fd", label: "Chemistry<br>Station", info: "Chemistry Station #1 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
-        { x: 10, y: 19, w: 4, h: 2, color: "#93c5fd", label: "Chemistry<br>Station", info: "Chemistry Station #2 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
-        { x: 14, y: 17, w: 2, h: 4, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #3: 'Dry Storage A' (2×4) — Receives cooked crystal from all 6 Lab Ovens." },
-        { x: 18, y: 17, w: 4, h: 2, color: "#93c5fd", label: "Chemistry<br>Station", info: "Chemistry Station #3 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
-        { x: 18, y: 19, w: 4, h: 2, color: "#93c5fd", label: "Chemistry<br>Station", info: "Chemistry Station #4 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
-        { x: 22, y: 17, w: 4, h: 2, color: "#93c5fd", label: "Chemistry<br>Station", info: "Chemistry Station #5 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
-        { x: 22, y: 19, w: 4, h: 2, color: "#93c5fd", label: "Chemistry<br>Station", info: "Chemistry Station #6 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
+        { x: 10, y: 17, w: 4, h: 2, color: "#93c5fd", label: "Chem Stn", info: "Chemistry Station #1 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
+        { x: 10, y: 19, w: 4, h: 2, color: "#93c5fd", label: "Chem Stn", info: "Chemistry Station #2 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
+        { x: 14, y: 17, w: 2, h: 4, color: "#9ca3af", label: "Dry A", info: "Huge Storage Closet #3: 'Dry Storage A' (2×4) — Receives cooked crystal from all 6 Lab Ovens." },
+        { x: 18, y: 17, w: 4, h: 2, color: "#93c5fd", label: "Chem Stn", info: "Chemistry Station #3 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
+        { x: 18, y: 19, w: 4, h: 2, color: "#93c5fd", label: "Chem Stn", info: "Chemistry Station #4 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
+        { x: 22, y: 17, w: 4, h: 2, color: "#93c5fd", label: "Chem Stn", info: "Chemistry Station #5 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
+        { x: 22, y: 19, w: 4, h: 2, color: "#93c5fd", label: "Chem Stn", info: "Chemistry Station #6 (4×2) — Pseudo → Phosphorus → Acid → Outputs to opposite Lab Oven." },
         { x: 10, y: 23, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #4 (4×2) — Paired 1-to-1 with Chemistry Station; outputs cooked crystal to Dry Storage A." },
-        { x: 14, y: 23, w: 4, h: 2, color: "#9ca3af", label: "Storage", info: "Huge Storage Closet #4: 'Dry Storage B' (4×2) — Overflow crystal storage fed from Dry Storage A by Handler 2." },
+        { x: 14, y: 23, w: 4, h: 2, color: "#9ca3af", label: "Dry Stg B", info: "Huge Storage Closet #4: 'Dry Storage B' (4×2) — Overflow crystal storage fed from Dry Storage A by Handler 2." },
         { x: 18, y: 23, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #5 (4×2) — Paired 1-to-1 with Chemistry Station; outputs cooked crystal to Dry Storage A." },
         { x: 22, y: 23, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #6 (4×2) — Paired 1-to-1 with Chemistry Station; outputs cooked crystal to Dry Storage A." }
       ]
@@ -1446,7 +2024,11 @@ const PROPERTIES = [
   {
     id: "warehouse",
     name: "5. Warehouse",
-    timestamp: "22:56 – 32:55 | Automated Heavenly Cocaine Facility",
+    iconKey: "cocaine",
+    chapterTime: "22:56 – 32:55",
+    chapterDesc: "Automated Heavenly Cocaine Facility",
+    pipeline: "20 Coca Pots → 20 Drying Racks → GAS + LEAF → 8 Cauldrons → 8 Lab Ovens → Storage A & B",
+    primaryFns: ["cauldron", "oven", "pot"],
     cost: "$90,000",
     staffSummary: "5 Botanists, 4 Chemists, 3 Handlers",
     role: "Heavenly Cocaine",
@@ -1456,13 +2038,14 @@ const PROPERTIES = [
       cellPx: 18,
       defaultZoom: 0.65,
       legend: [
-        { color: "#a7f3d0", label: "Moisture-Preserving Pot (20)" },
-        { color: "#f8fafc", label: "Drying Rack (20) / AC Unit (9 Down + 5 Up)" },
-        { color: "#f9a8d4", label: "Cauldron (8)" },
-        { color: "#fca5a5", label: "Lab Oven (8)" },
-        { color: "#9ca3af", label: "Huge Storage Closet (7)" },
-        { color: "#94a3b8", label: "Locker (12)" },
-        { color: "#fde047", label: "Loading Bays & Doors" }
+        { color: "#f9a8d4", label: "Cauldron (8)", fn: "cauldron" },
+        { color: "#fca5a5", label: "Lab Oven (8)", fn: "oven" },
+        { color: "#a7f3d0", label: "Moisture Pot (20)", fn: "pot" },
+        { color: "#f8fafc", label: "Drying Rack (20)", fn: "drying" },
+        { color: "#e0f2fe", label: "AC Unit", fn: "ac" },
+        { color: "#9ca3af", label: "Storage Closets (7)", fn: "storage" },
+        { color: "#94a3b8", label: "Lockers (12)", fn: "locker" },
+        { color: "#fde047", label: "Loading Bays", fn: "loadingBay" }
       ],
       walls: [
         ...Array.from({length: 42}, (_, i) => [5 + i, 1]),
@@ -1473,10 +2056,10 @@ const PROPERTIES = [
         ...Array.from({length: 4}, (_, i) => [42 + i, 28])
       ],
       specialTiles: [
-        { x: 1, y: 2, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Upper Loading Bay (3×5) — Unloads deliveries for Warehouse." },
-        { x: 1, y: 24, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Lower Loading Bay (3×5) — Unloads deliveries for Warehouse." },
-        { x: 5, y: 10, w: 1, h: 10, color: "#fde047", info: "Warehouse Main Shutter Entrance (10 tiles wide)." },
-        { x: 40, y: 28, w: 2, h: 1, color: "#fde047", info: "Warehouse Side Doorway (2 tiles wide)." },
+        { x: 1, y: 2, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 1", info: "Upper Loading Bay (3×5) — Unloads deliveries for Warehouse." },
+        { x: 1, y: 24, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 2", info: "Lower Loading Bay (3×5) — Unloads deliveries for Warehouse." },
+        { x: 5, y: 10, w: 1, h: 10, color: "#fde047", fn: "door", info: "Warehouse Main Shutter Entrance (10 tiles wide)." },
+        { x: 40, y: 28, w: 2, h: 1, color: "#fde047", fn: "door", info: "Warehouse Side Doorway (2 tiles wide)." },
         { x: 9, y: 2, w: 7, h: 3, color: "#f87171", info: "Upper Catwalk / Stair Clearance Zone (7×3) — keep clear for upstairs AC access." },
         { x: 9, y: 25, w: 7, h: 3, color: "#f87171", info: "Lower Catwalk / Stair Clearance Zone (7×3) — keep clear for worker pathing." },
         { x: 31, y: 12, w: 3, h: 7, color: "#f87171", info: "Center-Right Stair / Catwalk Access Zone (3×7)." },
@@ -1487,14 +2070,14 @@ const PROPERTIES = [
         { x: 36, y: 24, w: 1, h: 1, color: "#92400e", info: "Support Pillar" }
       ],
       items: [
-        { x: 6, y: 2, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #1 (2×4) — Outputs cooked cocaine to Storage B." },
-        { x: 16, y: 2, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #2 (4×2) — Outputs cooked cocaine to Storage B." },
-        { x: 19, y: 6, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #3 (2×4) — Outputs cooked cocaine to Storage B." },
-        { x: 19, y: 11, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #4 (2×4) — Outputs cooked cocaine to Storage B." },
-        { x: 19, y: 15, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #5 (2×4) — Outputs cooked cocaine to Storage A." },
-        { x: 19, y: 20, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #6 (2×4) — Outputs cooked cocaine to Storage A." },
-        { x: 6, y: 24, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #7 (2×4) — Outputs cooked cocaine to Storage A." },
-        { x: 16, y: 26, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #8 (4×2) — Outputs cooked cocaine to Storage A." },
+        { x: 6, y: 2, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #1 (2×4) — Outputs cooked cocaine to Storage B." },
+        { x: 16, y: 2, w: 4, h: 2, color: "#fca5a5", label: "Oven", info: "Lab Oven #2 (4×2) — Outputs cooked cocaine to Storage B." },
+        { x: 19, y: 6, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #3 (2×4) — Outputs cooked cocaine to Storage B." },
+        { x: 19, y: 11, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #4 (2×4) — Outputs cooked cocaine to Storage B." },
+        { x: 19, y: 15, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #5 (2×4) — Outputs cooked cocaine to Storage A." },
+        { x: 19, y: 20, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #6 (2×4) — Outputs cooked cocaine to Storage A." },
+        { x: 6, y: 24, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #7 (2×4) — Outputs cooked cocaine to Storage A." },
+        { x: 16, y: 26, w: 4, h: 2, color: "#fca5a5", label: "Oven", info: "Lab Oven #8 (4×2) — Outputs cooked cocaine to Storage A." },
 
         { x: 9, y: 6, w: 4, h: 4, color: "#f9a8d4", label: "Cauldron", info: "Cauldron #1 (4×4) — Fed Gas + Coca Leaf by Handler 2; paired 1-to-1 with Lab Oven." },
         { x: 13, y: 6, w: 4, h: 4, color: "#f9a8d4", label: "Cauldron", info: "Cauldron #2 (4×4) — Fed Gas + Coca Leaf by Handler 2; paired 1-to-1 with Lab Oven." },
@@ -1506,47 +2089,47 @@ const PROPERTIES = [
         { x: 13, y: 20, w: 4, h: 4, color: "#f9a8d4", label: "Cauldron", info: "Cauldron #8 (4×4) — Fed Gas + Coca Leaf by Handler 3; paired 1-to-1 with Lab Oven." },
 
         { x: 21, y: 8, w: 4, h: 2, color: "#9ca3af", label: "STORAGE B", info: "Huge Storage Closet: 'STORAGE B' (4×2) — Finished cocaine output from Left/Upper Lab Ovens (no filter)." },
-        { x: 21, y: 13, w: 2, h: 4, color: "#9ca3af", label: "GAS + LEAF", info: "Huge Storage Closet: 'GAS + LEAF' (2×4) — Top row: all Gasoline | Bottom row: all Coca Leaf." },
+        { x: 21, y: 13, w: 2, h: 4, color: "#9ca3af", label: "GAS+LEAF", info: "Huge Storage Closet: 'GAS + LEAF' (2×4) — Top row: all Gasoline | Bottom row: all Coca Leaf." },
         { x: 21, y: 20, w: 4, h: 2, color: "#9ca3af", label: "STORAGE A", info: "Huge Storage Closet: 'STORAGE A' (4×2) — Finished cocaine output from Right/Lower Lab Ovens (no filter)." },
         { x: 36, y: 2, w: 4, h: 2, color: "#9ca3af", label: "SOIL", info: "Huge Storage Closet: 'SOIL' (4×2) — Filtered for Extra Long Life Soil." },
         { x: 35, y: 13, w: 2, h: 4, color: "#9ca3af", label: "SUPPLIES", info: "Huge Storage Closet: 'SUPPLIES' (2×4) — 2 Soil | 2 PGR | 2 Fertilizer | 2 Coca Seeds | 12 Coca Leaf." },
         { x: 42, y: 14, w: 4, h: 2, color: "#9ca3af", label: "COCA", info: "Huge Storage Closet: 'COCA' (4×2) — Filtered for all Coca Seeds." },
-        { x: 36, y: 26, w: 4, h: 2, color: "#9ca3af", label: "PGR +<br>FERTILIZER", info: "Huge Storage Closet: 'PGR + FERTILIZER' (4×2) — Top row: full PGR | Bottom row: full Fertilizer." },
+        { x: 36, y: 26, w: 4, h: 2, color: "#9ca3af", label: "PGR+FERT", info: "Huge Storage Closet: 'PGR + FERTILIZER' (4×2) — Top row: full PGR | Bottom row: full Fertilizer." },
 
-        { x: 21, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
-        { x: 24, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #2 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
-        { x: 27, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #3 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
-        { x: 30, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #4 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
-        { x: 33, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #5 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
-        { x: 21, y: 4, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Top Drying Wing Left)" },
-        { x: 34, y: 4, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Top Drying Wing Right)" },
-        { x: 21, y: 6, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #6 (3×2)" },
-        { x: 24, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #7 (2×3 vertical)" },
-        { x: 27, y: 5, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #8 (3×2 center)" },
-        { x: 31, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #9 (2×3 vertical)" },
-        { x: 33, y: 6, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #10 (3×2)" },
+        { x: 21, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
+        { x: 24, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #2 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
+        { x: 27, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #3 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
+        { x: 30, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #4 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
+        { x: 33, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #5 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
+        { x: 21, y: 4, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Top Drying Wing Left)" },
+        { x: 34, y: 4, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Top Drying Wing Right)" },
+        { x: 21, y: 6, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #6 (3×2)" },
+        { x: 24, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #7 (2×3 vertical)" },
+        { x: 27, y: 5, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #8 (3×2 center)" },
+        { x: 31, y: 5, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #9 (2×3 vertical)" },
+        { x: 33, y: 6, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #10 (3×2)" },
 
-        { x: 21, y: 22, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
-        { x: 24, y: 22, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #2 (2×3 vertical)" },
-        { x: 27, y: 23, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #3 (3×2 center)" },
-        { x: 31, y: 22, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #4 (2×3 vertical)" },
-        { x: 33, y: 22, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #5 (3×2)" },
-        { x: 21, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Bottom Drying Wing Left)" },
-        { x: 34, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Bottom Drying Wing Right)" },
-        { x: 21, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #6 (3×2)" },
-        { x: 24, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #7 (3×2)" },
-        { x: 27, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #8 (3×2)" },
-        { x: 30, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #9 (3×2)" },
-        { x: 33, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #10 (3×2)" },
+        { x: 21, y: 22, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: GAS + LEAF." },
+        { x: 24, y: 22, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #2 (2×3 vertical)" },
+        { x: 27, y: 23, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #3 (3×2 center)" },
+        { x: 31, y: 22, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #4 (2×3 vertical)" },
+        { x: 33, y: 22, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #5 (3×2)" },
+        { x: 21, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Bottom Drying Wing Left)" },
+        { x: 34, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Bottom Drying Wing Right)" },
+        { x: 21, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #6 (3×2)" },
+        { x: 24, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #7 (3×2)" },
+        { x: 27, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #8 (3×2)" },
+        { x: 30, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #9 (3×2)" },
+        { x: 33, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #10 (3×2)" },
 
-        ...Array.from({length: 6}, (_, i) => ({ x: 25 + i, y: 11, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: `Employee Locker #${i+1} (1×3) — Give 20 baggies of Employee Mix first!` })),
-        ...Array.from({length: 6}, (_, i) => ({ x: 25 + i, y: 16, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: `Employee Locker #${i+7} (1×3) — Give 20 baggies of Employee Mix first!` })),
+        ...Array.from({length: 6}, (_, i) => ({ x: 25 + i, y: 11, w: 1, h: 3, color: "#94a3b8", label: "", fn: "locker", info: `Employee Locker #${i+1} (1×3) — Give 20 baggies of Employee Mix first!` })),
+        ...Array.from({length: 6}, (_, i) => ({ x: 25 + i, y: 16, w: 1, h: 3, color: "#94a3b8", label: "", fn: "locker", info: `Employee Locker #${i+7} (1×3) — Give 20 baggies of Employee Mix first!` })),
 
         { x: 40, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Suspension Rack → Coca Seeds + PGR + Fertilizer → SUPPLIES." },
         { x: 42, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 44, y: 2, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 40, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
-        { x: 44, y: 5, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Grow Zone Upper-Right)" },
+        { x: 44, y: 5, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Grow Zone Upper-Right)" },
 
         { x: 40, y: 8, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 42, y: 8, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
@@ -1554,9 +2137,9 @@ const PROPERTIES = [
         { x: 40, y: 10, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 42, y: 10, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 44, y: 10, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
-        { x: 44, y: 12, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Grow Zone Mid-Upper)" },
+        { x: 44, y: 12, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Grow Zone Mid-Upper)" },
 
-        { x: 44, y: 16, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Grow Zone Mid-Lower)" },
+        { x: 44, y: 16, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Grow Zone Mid-Lower)" },
         { x: 40, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 42, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 44, y: 18, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
@@ -1564,7 +2147,7 @@ const PROPERTIES = [
         { x: 42, y: 20, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 44, y: 20, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
 
-        { x: 44, y: 23, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Grow Zone Lower-Right)" },
+        { x: 44, y: 23, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Grow Zone Lower-Right)" },
         { x: 40, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 40, y: 26, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
         { x: 42, y: 26, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Moisture-Preserving Pot + Light + Rack" },
@@ -1628,7 +2211,11 @@ const PROPERTIES = [
   {
     id: "barn",
     name: "6. Barn",
-    timestamp: "32:56 – 43:10 | 3-Lane Mixing & Packaging Hub",
+    iconKey: "mixingHub",
+    chapterTime: "32:56 – 43:10",
+    chapterDesc: "3-Lane Mixing & Packaging Hub",
+    pipeline: "Unmixed Supply → 3× (Banana → Cuke → Horse → Bean) → 2 Brick Presses + 1 Packaging Mk2",
+    primaryFns: ["mixer", "press", "pack"],
     cost: "$64,700",
     staffSummary: "3 Chemists, 5 Handlers, 2 Botanists",
     role: "3-Lane Mixing Hub",
@@ -1638,14 +2225,15 @@ const PROPERTIES = [
       cellPx: 18,
       defaultZoom: 0.72,
       legend: [
-        { color: "#93c5fd", label: "Mixing Station Mk2 (12)" },
-        { color: "#fed7aa", label: "Brick Press (2) / Packaging Mk2 (1)" },
-        { color: "#a7f3d0", label: "Air Pot Setup (6)" },
-        { color: "#f8fafc", label: "Drying Rack (10) / AC Unit (4)" },
-        { color: "#9ca3af", label: "Huge Closet (12)" },
-        { color: "#d1d5db", label: "Large Closet: Baggies / Jars (2)" },
-        { color: "#94a3b8", label: "Locker (10)" },
-        { color: "#fde047", label: "Loading Bays & Entrance" }
+        { color: "#93c5fd", label: "Mixing Mk2 (12)", fn: "mixer" },
+        { color: "#fed7aa", label: "Brick Press (2)", fn: "press" },
+        { color: "#fde68a", label: "Packaging Mk2 (1)", fn: "pack" },
+        { color: "#a7f3d0", label: "Air Pot (6)", fn: "pot" },
+        { color: "#f8fafc", label: "Drying Rack (10)", fn: "drying" },
+        { color: "#e0f2fe", label: "AC Unit", fn: "ac" },
+        { color: "#9ca3af", label: "Storage Closets", fn: "storage" },
+        { color: "#94a3b8", label: "Lockers (10)", fn: "locker" },
+        { color: "#fde047", label: "Loading Bays", fn: "loadingBay" }
       ],
       walls: [
         ...Array.from({length: 34}, (_, i) => [5 + i, 1]),
@@ -1655,82 +2243,82 @@ const PROPERTIES = [
         ...Array.from({length: 32}, (_, i) => [6 + i, 30])
       ],
       specialTiles: [
-        { x: 1, y: 2, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Upper Loading Bay (3×5) — Handler 1 unloads Banana, Cuke, Horse Juice & Mega Bean into Station A/B/C closets." },
-        { x: 1, y: 25, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Lower Loading Bay (3×5) — Handler 5 unloads GDP Seeds & Extra Long Life Soil." },
-        { x: 5, y: 13, w: 1, h: 6, color: "#fde047", info: "Barn Main Shutter Entrance (6 tiles wide)." },
+        { x: 1, y: 2, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 1", info: "Upper Loading Bay (3×5) — Handler 1 unloads Banana, Cuke, Horse Juice & Mega Bean into Station A/B/C closets." },
+        { x: 1, y: 25, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 2", info: "Lower Loading Bay (3×5) — Handler 5 unloads GDP Seeds & Extra Long Life Soil." },
+        { x: 5, y: 13, w: 1, h: 6, color: "#fde047", fn: "door", info: "Barn Main Shutter Entrance (6 tiles wide)." },
         { x: 34, y: 11, w: 4, h: 8, color: "#f87171", info: "Barn Stairwell / Loft Zone (4×8) — 2 additional AC units sit upstairs on the loft." },
         ...[2, 11, 20, 29].flatMap(py => [6, 14, 22, 30, 37].map(px => ({
           x: px, y: py, w: 1, h: 1, color: "#92400e", info: "Barn Structural Support Pillar (1×1)."
         })))
       ],
       items: [
-        { x: 6, y: 3, w: 4, h: 2, color: "#9ca3af", label: "Station A<br>Press", info: "Huge Delivery Closet: 'Station A Press' (4×2) — 5 Banana | 5 Cuke | 5 Horse Juice | 5 Mega Bean." },
-        { x: 6, y: 6, w: 4, h: 2, color: "#9ca3af", label: "Station B<br>Pack", info: "Huge Delivery Closet: 'Station B Pack' (4×2) — 5 Banana | 5 Cuke | 5 Horse Juice | 5 Mega Bean." },
-        { x: 6, y: 9, w: 4, h: 2, color: "#9ca3af", label: "Station C<br>Press", info: "Huge Delivery Closet: 'Station C Press' (4×2) — 5 Banana | 5 Cuke | 5 Horse Juice | 5 Mega Bean." },
+        { x: 6, y: 3, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "Stn A In", info: "Huge Delivery Closet: 'Station A Press' (4×2) — 5 Banana | 5 Cuke | 5 Horse Juice | 5 Mega Bean." },
+        { x: 6, y: 6, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "Stn B In", info: "Huge Delivery Closet: 'Station B Pack' (4×2) — 5 Banana | 5 Cuke | 5 Horse Juice | 5 Mega Bean." },
+        { x: 6, y: 9, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "Stn C In", info: "Huge Delivery Closet: 'Station C Press' (4×2) — 5 Banana | 5 Cuke | 5 Horse Juice | 5 Mega Bean." },
 
-        { x: 6, y: 21, w: 4, h: 2, color: "#9ca3af", label: "Station A<br>Unmixed", info: "Huge Closet: 'Station A Unmixed' (4×2) — Manually load unmixed Meth, Shrooms, or Cocaine for Lane A." },
-        { x: 6, y: 24, w: 4, h: 2, color: "#9ca3af", label: "Station B<br>Unmixed", info: "Huge Closet: 'Station B Unmixed' (4×2) — Manually load unmixed Meth, Shrooms, or Cocaine for Lane B." },
-        { x: 6, y: 27, w: 4, h: 2, color: "#9ca3af", label: "Station C<br>Unmixed", info: "Huge Closet: 'Station C Unmixed' (4×2) — Manually load unmixed Meth, Shrooms, or Cocaine for Lane C." },
+        { x: 6, y: 21, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "A Unmix", info: "Huge Closet: 'Station A Unmixed' (4×2) — Manually load unmixed Meth, Shrooms, or Cocaine for Lane A." },
+        { x: 6, y: 24, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "B Unmix", info: "Huge Closet: 'Station B Unmixed' (4×2) — Manually load unmixed Meth, Shrooms, or Cocaine for Lane B." },
+        { x: 6, y: 27, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "C Unmix", info: "Huge Closet: 'Station C Unmixed' (4×2) — Manually load unmixed Meth, Shrooms, or Cocaine for Lane C." },
 
-        { x: 11, y: 4, w: 4, h: 2, color: "#93c5fd", label: "Cuke<br>Station", info: "Lane A Step 2: Cuke Station (4×2) — Threshold 20 → Outputs to Horse Station." },
-        { x: 15, y: 4, w: 4, h: 2, color: "#93c5fd", label: "Bean<br>Station", info: "Lane A Step 4: Bean Station (4×2) — Threshold 20 → Outputs to Brick Press." },
-        { x: 11, y: 7, w: 4, h: 2, color: "#93c5fd", label: "Banana<br>Station", info: "Lane A Step 1: Banana Station (4×2) — Receives Station A Unmixed; Threshold 20 → Cuke Station." },
-        { x: 15, y: 7, w: 4, h: 2, color: "#93c5fd", label: "Horse<br>Station", info: "Lane A Step 3: Horse Station (4×2) — Threshold 20 → Outputs to Bean Station." },
+        { x: 11, y: 4, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Cuke", info: "Lane A Step 2: Cuke Station (4×2) — Threshold 20 → Outputs to Horse Station." },
+        { x: 15, y: 4, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Bean", info: "Lane A Step 4: Bean Station (4×2) — Threshold 20 → Outputs to Brick Press." },
+        { x: 11, y: 7, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Banana", info: "Lane A Step 1: Banana Station (4×2) — Receives Station A Unmixed; Threshold 20 → Cuke Station." },
+        { x: 15, y: 7, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Horse", info: "Lane A Step 3: Horse Station (4×2) — Threshold 20 → Outputs to Bean Station." },
 
-        { x: 14, y: 11, w: 4, h: 1, color: "#d1d5db", label: "Baggies", info: "Large Storage Closet: 'Baggies' (4×1) — Manually stocked with Baggies for Lane B Packaging Station Mk2." },
+        { x: 14, y: 11, w: 4, h: 1, color: "#d1d5db", fn: "storage", label: "Baggies", info: "Large Storage Closet: 'Baggies' (4×1) — Manually stocked with Baggies for Lane B Packaging Station Mk2." },
 
-        { x: 11, y: 13, w: 4, h: 2, color: "#93c5fd", label: "Cuke<br>Station", info: "Lane B Step 2: Cuke Station (4×2) — Threshold 20 → Outputs to Horse Station." },
-        { x: 15, y: 13, w: 4, h: 2, color: "#93c5fd", label: "Bean<br>Station", info: "Lane B Step 4: Bean Station (4×2) — Threshold 20 → Outputs to Packaging Station Mk2." },
-        { x: 11, y: 16, w: 4, h: 2, color: "#93c5fd", label: "Banana<br>Station", info: "Lane B Step 1: Banana Station (4×2) — Receives Station B Unmixed; Threshold 20 → Cuke Station." },
-        { x: 15, y: 16, w: 4, h: 2, color: "#93c5fd", label: "Horse<br>Station", info: "Lane B Step 3: Horse Station (4×2) — Threshold 20 → Outputs to Bean Station." },
+        { x: 11, y: 13, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Cuke", info: "Lane B Step 2: Cuke Station (4×2) — Threshold 20 → Outputs to Horse Station." },
+        { x: 15, y: 13, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Bean", info: "Lane B Step 4: Bean Station (4×2) — Threshold 20 → Outputs to Packaging Station Mk2." },
+        { x: 11, y: 16, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Banana", info: "Lane B Step 1: Banana Station (4×2) — Receives Station B Unmixed; Threshold 20 → Cuke Station." },
+        { x: 15, y: 16, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Horse", info: "Lane B Step 3: Horse Station (4×2) — Threshold 20 → Outputs to Bean Station." },
 
-        { x: 14, y: 20, w: 4, h: 1, color: "#d1d5db", label: "Jars", info: "Large Storage Closet: 'Jars' (4×1) — Manually stocked with Jars for Lane B Packaging Station Mk2." },
+        { x: 14, y: 20, w: 4, h: 1, color: "#d1d5db", fn: "storage", label: "Jars", info: "Large Storage Closet: 'Jars' (4×1) — Manually stocked with Jars for Lane B Packaging Station Mk2." },
 
-        { x: 11, y: 22, w: 4, h: 2, color: "#93c5fd", label: "Cuke<br>Station", info: "Lane C Step 2: Cuke Station (4×2) — Threshold 20 → Outputs to Horse Station." },
-        { x: 15, y: 22, w: 4, h: 2, color: "#93c5fd", label: "Bean<br>Station", info: "Lane C Step 4: Bean Station (4×2) — Threshold 20 → Outputs to Brick Press." },
-        { x: 11, y: 25, w: 4, h: 2, color: "#93c5fd", label: "Banana<br>Station", info: "Lane C Step 1: Banana Station (4×2) — Receives Station C Unmixed; Threshold 20 → Cuke Station." },
-        { x: 15, y: 25, w: 4, h: 2, color: "#93c5fd", label: "Horse<br>Station", info: "Lane C Step 3: Horse Station (4×2) — Threshold 20 → Outputs to Bean Station." },
+        { x: 11, y: 22, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Cuke", info: "Lane C Step 2: Cuke Station (4×2) — Threshold 20 → Outputs to Horse Station." },
+        { x: 15, y: 22, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Bean", info: "Lane C Step 4: Bean Station (4×2) — Threshold 20 → Outputs to Brick Press." },
+        { x: 11, y: 25, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Banana", info: "Lane C Step 1: Banana Station (4×2) — Receives Station C Unmixed; Threshold 20 → Cuke Station." },
+        { x: 15, y: 25, w: 4, h: 2, color: "#93c5fd", fn: "mixer", label: "Horse", info: "Lane C Step 3: Horse Station (4×2) — Threshold 20 → Outputs to Bean Station." },
 
-        { x: 21, y: 5, w: 2, h: 2, color: "#fed7aa", label: "Brick<br>Press", info: "Lane A Brick Press (2×2) — Presses finished 4-mix bricks into Storage A Pressed." },
-        { x: 23, y: 4, w: 2, h: 4, color: "#9ca3af", label: "Storage A<br>Pressed", info: "Huge Closet: 'Storage A Pressed' (2×4) — Finished bricks from Lane A." },
-        { x: 23, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Soil<br>Storage", info: "Huge Closet: 'Soil Storage' (2×4) — Filtered for Extra Long Life Soil." },
+        { x: 21, y: 5, w: 2, h: 2, color: "#fed7aa", fn: "press", label: "Press", info: "Lane A Brick Press (2×2) — Presses finished 4-mix bricks into Storage A Pressed." },
+        { x: 23, y: 4, w: 2, h: 4, color: "#9ca3af", fn: "storage", label: "A Done", info: "Huge Closet: 'Storage A Pressed' (2×4) — Finished bricks from Lane A." },
+        { x: 23, y: 8, w: 2, h: 4, color: "#9ca3af", fn: "storage", label: "Soil", info: "Huge Closet: 'Soil Storage' (2×4) — Filtered for Extra Long Life Soil." },
 
-        { x: 25, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: Station C Unmixed." },
-        { x: 25, y: 4, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #2 (3×2)" },
-        { x: 28, y: 4, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Top Drying Wing)" },
-        { x: 25, y: 6, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #3 (3×2)" },
-        { x: 25, y: 8, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #4 (3×2)" },
-        { x: 28, y: 8, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Top Drying Wing)" },
-        { x: 25, y: 10, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Top Drying Rack #5 (3×2)" },
+        { x: 25, y: 2, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: Station C Unmixed." },
+        { x: 25, y: 4, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #2 (3×2)" },
+        { x: 28, y: 4, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Top Drying Wing)" },
+        { x: 25, y: 6, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #3 (3×2)" },
+        { x: 25, y: 8, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #4 (3×2)" },
+        { x: 28, y: 8, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Top Drying Wing)" },
+        { x: 25, y: 10, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Top Drying Rack #5 (3×2)" },
 
-        { x: 21, y: 14, w: 2, h: 4, color: "#fed7aa", label: "Packaging<br>Station Mk2", info: "Packaging Station Mk2 (2×4) — Packs Lane B finished mix into Jars & Baggies → Storage B Packed." },
-        { x: 23, y: 14, w: 2, h: 4, color: "#9ca3af", label: "Storage B<br>Packed", info: "Huge Closet: 'Storage B Packed' (2×4) — Finished Jars/Baggies ready for dealers." },
-        { x: 25, y: 15, w: 4, h: 2, color: "#9ca3af", label: "Supplies", info: "Huge Closet: 'Supplies' (4×2) — 7 GDP Seeds | 7 Extra Long Life Soil | 6 GDP Bud." },
+        { x: 21, y: 14, w: 2, h: 4, color: "#fde68a", fn: "pack", label: "Pack", info: "Packaging Station Mk2 (2×4) — Packs Lane B finished mix into Jars & Baggies → Storage B Packed." },
+        { x: 23, y: 14, w: 2, h: 4, color: "#9ca3af", fn: "storage", label: "B Pack", info: "Huge Closet: 'Storage B Packed' (2×4) — Finished Jars/Baggies ready for dealers." },
+        { x: 25, y: 15, w: 4, h: 2, color: "#9ca3af", fn: "storage", label: "Supplies", info: "Huge Closet: 'Supplies' (4×2) — 7 GDP Seeds | 7 Extra Long Life Soil | 6 GDP Bud." },
 
-        { x: 23, y: 20, w: 2, h: 4, color: "#9ca3af", label: "Seed<br>Storage", info: "Huge Closet: 'Seed Storage' (2×4) — Filtered for Granddaddy Purple Seeds." },
-        { x: 23, y: 24, w: 2, h: 4, color: "#9ca3af", label: "Storage C<br>Pressed", info: "Huge Closet: 'Storage C Pressed' (2×4) — Finished bricks from Lane C." },
-        { x: 21, y: 25, w: 2, h: 2, color: "#fed7aa", label: "Brick<br>Press", info: "Lane C Brick Press (2×2) — Presses finished 4-mix bricks into Storage C Pressed." },
+        { x: 23, y: 20, w: 2, h: 4, color: "#9ca3af", fn: "storage", label: "Seeds", info: "Huge Closet: 'Seed Storage' (2×4) — Filtered for Granddaddy Purple Seeds." },
+        { x: 23, y: 24, w: 2, h: 4, color: "#9ca3af", fn: "storage", label: "C Done", info: "Huge Closet: 'Storage C Pressed' (2×4) — Finished bricks from Lane C." },
+        { x: 21, y: 25, w: 2, h: 2, color: "#fed7aa", fn: "press", label: "Press", info: "Lane C Brick Press (2×2) — Presses finished 4-mix bricks into Storage C Pressed." },
 
-        { x: 25, y: 20, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: Station B Unmixed." },
-        { x: 25, y: 22, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #2 (3×2)" },
-        { x: 28, y: 22, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Bottom Drying Wing)" },
-        { x: 25, y: 24, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #3 (3×2)" },
-        { x: 25, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #4 (3×2)" },
-        { x: 28, y: 26, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Bottom Drying Wing)" },
-        { x: 25, y: 28, w: 3, h: 2, color: "#f8fafc", label: "Drying<br>Rack", info: "Bottom Drying Rack #5 (3×2)" },
+        { x: 25, y: 20, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #1 (3×2) — Heavenly Quality threshold 20 → Destination: Station B Unmixed." },
+        { x: 25, y: 22, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #2 (3×2)" },
+        { x: 28, y: 22, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Bottom Drying Wing)" },
+        { x: 25, y: 24, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #3 (3×2)" },
+        { x: 25, y: 26, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #4 (3×2)" },
+        { x: 28, y: 26, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Bottom Drying Wing)" },
+        { x: 25, y: 28, w: 3, h: 2, color: "#f8fafc", label: "Dry", info: "Bottom Drying Rack #5 (3×2)" },
 
-        ...Array.from({length: 5}, (_, i) => ({ x: 29 + i, y: 13, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: `Barn Locker #${i+1} (1×3) — Give 20 baggies of Employee Mix first.` })),
-        ...Array.from({length: 5}, (_, i) => ({ x: 29 + i, y: 16, w: 1, h: 3, color: "#94a3b8", label: "Locker", info: `Barn Locker #${i+6} (1×3) — Give 20 baggies of Employee Mix first.` })),
+        ...Array.from({length: 5}, (_, i) => ({ x: 29 + i, y: 13, w: 1, h: 3, color: "#94a3b8", label: "", fn: "locker", info: `Barn Locker #${i+1} (1×3) — Give 20 baggies of Employee Mix first.` })),
+        ...Array.from({length: 5}, (_, i) => ({ x: 29 + i, y: 16, w: 1, h: 3, color: "#94a3b8", label: "", fn: "locker", info: `Barn Locker #${i+6} (1×3) — Give 20 baggies of Employee Mix first.` })),
 
-        { x: 34, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #1 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
-        { x: 32, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #2 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
-        { x: 34, y: 6, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Top-Right Air Pot Cluster)" },
-        { x: 34, y: 8, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #3 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
+        { x: 34, y: 4, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Air Pot #1 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
+        { x: 32, y: 6, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Air Pot #2 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
+        { x: 34, y: 6, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Top-Right Air Pot Cluster)" },
+        { x: 34, y: 8, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Air Pot #3 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
 
-        { x: 34, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #4 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
-        { x: 32, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #5 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
-        { x: 34, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (Bottom-Right Air Pot Cluster)" },
-        { x: 34, y: 26, w: 2, h: 2, color: "#a7f3d0", label: "Air Pot<br>Setup", info: "Air Pot #6 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." }
+        { x: 34, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Air Pot #4 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
+        { x: 32, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Air Pot #5 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." },
+        { x: 34, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (Bottom-Right Air Pot Cluster)" },
+        { x: 34, y: 26, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "Air Pot #6 (2×2) + Full-Spectrum Light + Suspension Rack → GDP Seeds → Supplies." }
       ]
     },
     filters: [
@@ -1789,7 +2377,11 @@ const PROPERTIES = [
   {
     id: "manor",
     name: "7. Hyland Manor",
-    timestamp: "43:11 – 43:41+ | Endgame Cocaine Empire",
+    iconKey: "empire",
+    chapterTime: "43:11 – 43:41+",
+    chapterDesc: "Endgame Cocaine Empire",
+    pipeline: "Twin-Wing 20 Pots + 20 Drying Racks → 8 Cauldrons + 8 Lab Ovens (3 Loading Bays, Loft Lockers)",
+    primaryFns: ["cauldron", "oven", "pot"],
     cost: "Endgame ($250k Property)",
     staffSummary: "5 Botanists, 4 Chemists, 3 Handlers",
     role: "Endgame Coca Empire",
@@ -1799,13 +2391,13 @@ const PROPERTIES = [
       cellPx: 18,
       defaultZoom: 0.65,
       legend: [
-        { color: "#a7f3d0", label: "Moisture-Preserving Pot (20)" },
-        { color: "#f8fafc", label: "Drying Rack (20) / AC Unit (10)" },
-        { color: "#f9a8d4", label: "Cauldron (8)" },
-        { color: "#fca5a5", label: "Lab Oven (8)" },
-        { color: "#9ca3af", label: "Huge Storage Closet (6)" },
-        { color: "#d1d5db", label: "Large Storage Closet (3)" },
-        { color: "#fde047", label: "Entrances & Loading Bays" }
+        { color: "#f9a8d4", label: "Cauldron (8)", fn: "cauldron" },
+        { color: "#fca5a5", label: "Lab Oven (8)", fn: "oven" },
+        { color: "#a7f3d0", label: "Moisture Pot (20)", fn: "pot" },
+        { color: "#f8fafc", label: "Drying Rack (20)", fn: "drying" },
+        { color: "#e0f2fe", label: "AC Unit (10)", fn: "ac" },
+        { color: "#9ca3af", label: "Storage Closets (9)", fn: "storage" },
+        { color: "#fde047", label: "Loading Bays (3)", fn: "loadingBay" }
       ],
       walls: [
         ...Array.from({length: 19}, (_, i) => [1 + i, 1]),
@@ -1816,14 +2408,14 @@ const PROPERTIES = [
         ...Array.from({length: 20}, (_, i) => [23 + i, 26])
       ],
       specialTiles: [
-        { x: 20, y: 1, w: 3, h: 3, color: "#fde047", info: "Manor North Entrance Vestibule (3×3)." },
-        { x: 20, y: 24, w: 3, h: 3, color: "#fde047", info: "Manor South Main Entrance Vestibule (3×3)." },
+        { x: 20, y: 1, w: 3, h: 3, color: "#fde047", fn: "door", info: "Manor North Entrance Vestibule (3×3)." },
+        { x: 20, y: 24, w: 3, h: 3, color: "#fde047", fn: "door", info: "Manor South Main Entrance Vestibule (3×3)." },
         { x: 23, y: 8, w: 4, h: 13, color: "#f87171", info: "Manor Grand Stairwell / Catwalk Access (4×13) — leads upstairs to all 12 Employee Lockers." },
         { x: 2, y: 11, w: 1, h: 6, color: "#d97706", info: "West Side Catwalk / Alcove Strip (1×6)." },
         { x: 42, y: 11, w: 1, h: 6, color: "#d97706", info: "East Side Catwalk / Alcove Strip (1×6)." },
-        { x: 2, y: 28, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Loading Bay #1 (West)" },
-        { x: 7, y: 28, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Loading Bay #2 (Center-West)" },
-        { x: 40, y: 28, w: 3, h: 5, color: "#fde047", label: "Loading<br>Bay", info: "Loading Bay #3 (East)" }
+        { x: 2, y: 28, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 1", info: "Loading Bay #1 (West)" },
+        { x: 7, y: 28, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 2", info: "Loading Bay #2 (Center-West)" },
+        { x: 40, y: 28, w: 3, h: 5, color: "#fde047", fn: "loadingBay", label: "Bay 3", info: "Loading Bay #3 (East)" }
       ],
       items: [
         { x: 2, y: 2, w: 4, h: 4, color: "#f9a8d4", label: "Cauldron", info: "Cauldron #1 (West)" },
@@ -1835,51 +2427,51 @@ const PROPERTIES = [
         { x: 35, y: 2, w: 4, h: 4, color: "#f9a8d4", label: "Cauldron", info: "Cauldron #7 (East)" },
         { x: 39, y: 2, w: 4, h: 4, color: "#f9a8d4", label: "Cauldron", info: "Cauldron #8 (East)" },
 
-        { x: 2, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #1 (West Outer) → Outputs to Storage A." },
-        { x: 4, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #2 (West Inner) → Outputs to Storage A." },
-        { x: 12, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #3 (West Inner) → Outputs to Storage A." },
-        { x: 16, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #4 (West Outer) → Outputs to Storage A." },
+        { x: 2, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #1 (West Outer) → Outputs to Storage A." },
+        { x: 4, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Oven", info: "Lab Oven #2 (West Inner) → Outputs to Storage A." },
+        { x: 12, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Oven", info: "Lab Oven #3 (West Inner) → Outputs to Storage A." },
+        { x: 16, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #4 (West Outer) → Outputs to Storage A." },
 
-        { x: 27, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #5 (East Outer) → Outputs to Storage B." },
-        { x: 29, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #6 (East Inner) → Outputs to Storage B." },
-        { x: 37, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #7 (East Inner) → Outputs to Storage B." },
-        { x: 41, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Lab Oven", info: "Lab Oven #8 (East Outer) → Outputs to Storage B." },
+        { x: 27, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #5 (East Outer) → Outputs to Storage B." },
+        { x: 29, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Oven", info: "Lab Oven #6 (East Inner) → Outputs to Storage B." },
+        { x: 37, y: 9, w: 4, h: 2, color: "#fca5a5", label: "Oven", info: "Lab Oven #7 (East Inner) → Outputs to Storage B." },
+        { x: 41, y: 7, w: 2, h: 4, color: "#fca5a5", label: "Oven", info: "Lab Oven #8 (East Outer) → Outputs to Storage B." },
 
-        { x: 3, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #1" },
-        { x: 3, y: 14, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (West Drying Wing)" },
-        { x: 3, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #2" },
-        { x: 5, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #3" },
-        { x: 5, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #4" },
-        { x: 5, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #5" },
-        { x: 9, y: 13, w: 2, h: 4, color: "#9ca3af", label: "Storage A", info: "Huge Storage Closet: 'Storage A' (2×4) — Finished cocaine output from West Lab Ovens." },
-        { x: 13, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #6" },
-        { x: 13, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #7" },
-        { x: 13, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #8" },
-        { x: 15, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #9" },
-        { x: 15, y: 14, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (West Drying Wing)" },
-        { x: 15, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "West Drying Rack #10" },
+        { x: 3, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #1" },
+        { x: 3, y: 14, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (West Drying Wing)" },
+        { x: 3, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #2" },
+        { x: 5, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #3" },
+        { x: 5, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #4" },
+        { x: 5, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #5" },
+        { x: 9, y: 13, w: 2, h: 4, color: "#9ca3af", label: "Stg A", info: "Huge Storage Closet: 'Storage A' (2×4) — Finished cocaine output from West Lab Ovens." },
+        { x: 13, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #6" },
+        { x: 13, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #7" },
+        { x: 13, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #8" },
+        { x: 15, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #9" },
+        { x: 15, y: 14, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (West Drying Wing)" },
+        { x: 15, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "West Drying Rack #10" },
 
-        { x: 28, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #1" },
-        { x: 28, y: 14, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (East Drying Wing)" },
-        { x: 28, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #2" },
-        { x: 30, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #3" },
-        { x: 30, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #4" },
-        { x: 30, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #5" },
-        { x: 34, y: 13, w: 2, h: 4, color: "#9ca3af", label: "Storage B", info: "Huge Storage Closet: 'Storage B' (2×4) — Finished cocaine output from East Lab Ovens." },
-        { x: 38, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #6" },
-        { x: 38, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #7" },
-        { x: 38, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #8" },
-        { x: 40, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #9" },
-        { x: 40, y: 14, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (East Drying Wing)" },
-        { x: 40, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Drying<br>Rack", info: "East Drying Rack #10" },
+        { x: 28, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #1" },
+        { x: 28, y: 14, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (East Drying Wing)" },
+        { x: 28, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #2" },
+        { x: 30, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #3" },
+        { x: 30, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #4" },
+        { x: 30, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #5" },
+        { x: 34, y: 13, w: 2, h: 4, color: "#9ca3af", label: "Stg B", info: "Huge Storage Closet: 'Storage B' (2×4) — Finished cocaine output from East Lab Ovens." },
+        { x: 38, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #6" },
+        { x: 38, y: 14, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #7" },
+        { x: 38, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #8" },
+        { x: 40, y: 11, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #9" },
+        { x: 40, y: 14, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (East Drying Wing)" },
+        { x: 40, y: 17, w: 2, h: 3, color: "#f8fafc", label: "Dry", info: "East Drying Rack #10" },
 
-        { x: 18, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Supplies", info: "Huge Storage Closet: 'Supplies' (2×4) — 2 Soil | 2 PGR | 2 Fertilizer | 2 Coca Seeds | 12 Coca Leaf." },
-        { x: 18, y: 12, w: 2, h: 4, color: "#9ca3af", label: "PGR +<br>Fertilizer", info: "Huge Storage Closet: 'PGR + Fertilizer' (2×4) — Top row PGR | Bottom row Fertilizer." },
-        { x: 18, y: 16, w: 2, h: 4, color: "#9ca3af", label: "Gas + Leaf", info: "Huge Storage Closet: 'Gas + Leaf' (2×4) — Top row Gasoline | Bottom row Coca Leaf." },
-        { x: 22, y: 6, w: 4, h: 2, color: "#9ca3af", label: "Seed<br>Storage", info: "Huge Storage Closet: 'Seed Storage' (4×2) — Filtered for all Coca Seeds." },
-        { x: 22, y: 8, w: 1, h: 4, color: "#d1d5db", label: "Soil<br>Stor.", info: "Large Storage Closet: 'Soil Storage' (1×4) — Filtered for Extra Long Life Soil." },
-        { x: 22, y: 12, w: 1, h: 4, color: "#d1d5db", label: "Stor. A<br>Extras", info: "Large Storage Closet: 'Storage A Extras' (1×4) — Overflow cocaine storage." },
-        { x: 22, y: 16, w: 1, h: 4, color: "#d1d5db", label: "Stor. B<br>Extras", info: "Large Storage Closet: 'Storage B Extras' (1×4) — Overflow cocaine storage." },
+        { x: 18, y: 8, w: 2, h: 4, color: "#9ca3af", label: "Supp", info: "Huge Storage Closet: 'Supplies' (2×4) — 2 Soil | 2 PGR | 2 Fertilizer | 2 Coca Seeds | 12 Coca Leaf." },
+        { x: 18, y: 12, w: 2, h: 4, color: "#9ca3af", label: "PGR+", info: "Huge Storage Closet: 'PGR + Fertilizer' (2×4) — Top row PGR | Bottom row Fertilizer." },
+        { x: 18, y: 16, w: 2, h: 4, color: "#9ca3af", label: "Gas+", info: "Huge Storage Closet: 'Gas + Leaf' (2×4) — Top row Gasoline | Bottom row Coca Leaf." },
+        { x: 22, y: 6, w: 4, h: 2, color: "#9ca3af", label: "Seeds", info: "Huge Storage Closet: 'Seed Storage' (4×2) — Filtered for all Coca Seeds." },
+        { x: 22, y: 8, w: 1, h: 4, color: "#d1d5db", label: "", fn: "storage", info: "Large Storage Closet: 'Soil Storage' (1×4) — Filtered for Extra Long Life Soil." },
+        { x: 22, y: 12, w: 1, h: 4, color: "#d1d5db", label: "", fn: "storage", info: "Large Storage Closet: 'Storage A Extras' (1×4) — Overflow cocaine storage." },
+        { x: 22, y: 16, w: 1, h: 4, color: "#d1d5db", label: "", fn: "storage", info: "Large Storage Closet: 'Storage B Extras' (1×4) — Overflow cocaine storage." },
 
         { x: 9, y: 20, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #10 (Top Spire)" },
         { x: 4, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #5" },
@@ -1888,11 +2480,11 @@ const PROPERTIES = [
         { x: 12, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #8" },
         { x: 14, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #9" },
         { x: 3, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #1" },
-        { x: 5, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (West Pot Wing)" },
+        { x: 5, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (West Pot Wing)" },
         { x: 7, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #2" },
-        { x: 9, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (West Pot Wing)" },
+        { x: 9, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (West Pot Wing)" },
         { x: 11, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #3" },
-        { x: 13, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (West Pot Wing)" },
+        { x: 13, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (West Pot Wing)" },
         { x: 15, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "West Moisture-Preserving Pot #4" },
 
         { x: 34, y: 20, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #20 (Top Spire)" },
@@ -1902,11 +2494,11 @@ const PROPERTIES = [
         { x: 37, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #18" },
         { x: 39, y: 22, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #19" },
         { x: 28, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #11" },
-        { x: 30, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (East Pot Wing)" },
+        { x: 30, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (East Pot Wing)" },
         { x: 32, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #12" },
-        { x: 34, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (East Pot Wing)" },
+        { x: 34, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (East Pot Wing)" },
         { x: 36, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #13" },
-        { x: 38, y: 24, w: 2, h: 2, color: "#f8fafc", label: "AC<br>Unit", info: "AC Unit (East Pot Wing)" },
+        { x: 38, y: 24, w: 2, h: 2, color: "#e0f2fe", label: "AC", info: "AC Unit (East Pot Wing)" },
         { x: 40, y: 24, w: 2, h: 2, color: "#a7f3d0", label: "Pot", info: "East Moisture-Preserving Pot #14" }
       ]
     },
@@ -1950,13 +2542,34 @@ const PROPERTIES = [
   }
 ];
 
-let savedState = JSON.parse(localStorage.getItem("s1_nerdyvikin_v8") || "{}");
+let savedState = JSON.parse(localStorage.getItem("s1_nerdyvikin_v10") || "{}");
 let activeIdx = typeof savedState.activeIdx === "number" ? savedState.activeIdx : 0;
 let zoomScale = PROPERTIES[activeIdx].tileMap.defaultZoom || 1.0;
 let centerLocked = savedState.centerLocked !== undefined ? savedState.centerLocked : true;
+let showTileIcons = savedState.showTileIcons !== undefined ? savedState.showTileIcons : true;
+let activeHighlightFns = null;
+let spotlightOpen = false;
 let pinnedInfo = null;
 let isDraggingMap = false;
 let dragStartX = 0, dragStartY = 0, dragScrollLeft = 0, dragScrollTop = 0;
+
+function initStaticIcons() {
+  document.getElementById("brandIconSlot").innerHTML = getIconSvg("guideMap");
+  document.getElementById("brandSubIconSlot").innerHTML = getIconSvg("money");
+  document.getElementById("empireModalIconSlot").innerHTML = getIconSvg("guideMap");
+  document.getElementById("filterHeaderIcon").innerHTML = getIconSvg("clipboard");
+  document.getElementById("equipHeaderIcon").innerHTML = getIconSvg("wrench");
+  document.getElementById("stockHeaderIcon").innerHTML = getIconSvg("cart");
+  document.getElementById("routeHeaderIcon").innerHTML = getIconSvg("compass");
+  document.getElementById("tipsHeaderIcon").innerHTML = getIconSvg("bulb");
+}
+
+function popElement(el) {
+  if (!el) return;
+  el.classList.remove("pop-anim");
+  void el.offsetWidth;
+  el.classList.add("pop-anim");
+}
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -1969,7 +2582,7 @@ function applyTheme(theme) {
     if (metaTheme) metaTheme.setAttribute("content", "#f1f5f9");
   } else {
     label.textContent = "🌙 Dark Mode";
-    action.textContent = "Turn Off";
+    action.textContent = "Light Mode";
     if (metaTheme) metaTheme.setAttribute("content", "#0b1120");
   }
 }
@@ -1983,16 +2596,202 @@ function toggleTheme() {
 }
 
 function saveState() {
-  localStorage.setItem("s1_nerdyvikin_v8", JSON.stringify(savedState));
+  localStorage.setItem("s1_nerdyvikin_v10", JSON.stringify(savedState));
 }
 
-function resetProgress() {
-  if (!confirm("Reset all checked items and custom notes?")) return;
+function getEmpireChecklistStats() {
+  let total = 0, done = 0;
+  PROPERTIES.forEach(p => {
+    p.equipment.forEach((_, i) => {
+      total++;
+      if (savedState[`${p.id}_eq_${i}`]) done++;
+    });
+    p.stocking.forEach((_, i) => {
+      total++;
+      if (savedState[`${p.id}_st_${i}`]) done++;
+    });
+  });
+  return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+function updateEmpireStatsBox() {
+  const box = document.getElementById("empireMiniStats");
+  if (!box) return;
+  const s = getEmpireChecklistStats();
+  box.innerHTML = `
+    <strong>Empire Build Progress: ${s.done} / ${s.total} (${s.pct}%)</strong><br/>
+    7 Properties • 44 Total Staff • $30M+ Pipeline
+    <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${s.pct}%"></div></div>
+  `;
+}
+
+function toggleEmpireStats() {
+  const btn = document.getElementById("brandSubBtn");
+  popElement(document.getElementById("brandSubIconSlot"));
+  const box = document.getElementById("empireMiniStats");
+  if (!box) return;
+  updateEmpireStatsBox();
+  const isOpen = box.classList.toggle("open");
+  btn.classList.toggle("active", isOpen);
+}
+
+function openEmpireModal() {
+  popElement(document.getElementById("brandIconBtn"));
+  const grid = document.getElementById("empireModalGrid");
+  if (grid) {
+    grid.innerHTML = PROPERTIES.map((p, idx) => `
+      <button class="empire-tile ${idx === activeIdx ? "active" : ""}" onclick="selectProperty(${idx}); closeEmpireModal();">
+        <span class="empire-tile-icon">${getIconSvg(p.iconKey)}</span>
+        <div class="empire-tile-info">
+          <strong>${p.name}</strong>
+          <span>${p.role} • ${p.cost}</span>
+        </div>
+      </button>
+    `).join("");
+  }
+  document.getElementById("empireModal").classList.add("open");
+}
+
+function closeEmpireModal() {
+  document.getElementById("empireModal").classList.remove("open");
+}
+
+function selectProperty(idx) {
+  activeIdx = idx;
+  savedState.activeIdx = idx;
+  centerLocked = true;
+  savedState.centerLocked = true;
+  activeHighlightFns = null;
+  spotlightOpen = false;
+  pinnedInfo = null;
+  saveState();
+  zoomScale = PROPERTIES[activeIdx].tileMap.defaultZoom || 1.0;
+  render();
+}
+
+function toggleFunctionSpotlight() {
+  popElement(document.getElementById("propTitleIconBtn"));
+  spotlightOpen = !spotlightOpen;
+  const p = PROPERTIES[activeIdx];
+  activeHighlightFns = spotlightOpen ? [...p.primaryFns] : null;
+  syncSpotlightAndHighlights();
+}
+
+function togglePrimaryMapHighlight() {
+  const p = PROPERTIES[activeIdx];
+  const badge = document.getElementById("mapRoleBadge");
+  popElement(badge);
+  const isSame = Array.isArray(activeHighlightFns)
+    && activeHighlightFns.length === p.primaryFns.length
+    && p.primaryFns.every(fn => activeHighlightFns.includes(fn));
+  activeHighlightFns = isSame ? null : [...p.primaryFns];
+  syncSpotlightAndHighlights();
+}
+
+function toggleLegendHighlight(fnKey) {
+  if (!fnKey) return;
+  const isSame = Array.isArray(activeHighlightFns) && activeHighlightFns.length === 1 && activeHighlightFns[0] === fnKey;
+  activeHighlightFns = isSame ? null : [fnKey];
+  syncSpotlightAndHighlights();
+}
+
+function syncSpotlightAndHighlights() {
+  const p = PROPERTIES[activeIdx];
+  const spotEl = document.getElementById("functionSpotlight");
+  const titleBtn = document.getElementById("propTitleIconBtn");
+  const roleChip = document.getElementById("subRoleChip");
+  const mapBadge = document.getElementById("mapRoleBadge");
+  const grid = document.getElementById("activeTileGrid");
+
+  if (spotEl) {
+    spotEl.classList.toggle("open", spotlightOpen);
+    spotEl.innerHTML = `
+      <div class="spotlight-main">
+        <span class="spotlight-icon-box">${getIconSvg(p.iconKey)}</span>
+        <div class="spotlight-text">
+          <strong>${p.role} Pipeline:</strong> ${p.pipeline}
+        </div>
+      </div>
+      <button class="zoom-btn ${activeHighlightFns ? "lock-active" : ""}" onclick="togglePrimaryMapHighlight()">
+        ${activeHighlightFns ? "✨ Clear Map Highlight" : "✨ Highlight Core Stations"}
+      </button>
+    `;
+  }
+
+  if (titleBtn) titleBtn.classList.toggle("spotlight-active", spotlightOpen || !!activeHighlightFns);
+  if (roleChip) roleChip.classList.toggle("active", !!activeHighlightFns);
+  if (mapBadge) mapBadge.classList.toggle("active", !!activeHighlightFns);
+
+  if (grid) {
+    const hasHl = Array.isArray(activeHighlightFns) && activeHighlightFns.length > 0;
+    grid.classList.toggle("has-highlight", hasHl);
+    grid.querySelectorAll(".tile-cell").forEach(cell => {
+      const fn = cell.getAttribute("data-fn");
+      cell.classList.toggle("highlighted", hasHl && activeHighlightFns.includes(fn));
+    });
+  }
+
+  document.querySelectorAll(".legend-btn").forEach(btn => {
+    const fn = btn.getAttribute("data-fn");
+    btn.classList.toggle("active", Array.isArray(activeHighlightFns) && activeHighlightFns.includes(fn));
+  });
+}
+
+function copyChapterInfo(btn) {
+  const p = PROPERTIES[activeIdx];
+  popElement(btn.querySelector("svg"));
+  const txt = `${p.name} (${p.chapterTime}) — ${p.chapterDesc}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {
+      fallbackCopyText(txt);
+    });
+  } else {
+    fallbackCopyText(txt);
+  }
+  const span = btn.querySelector("span.chip-text");
+  const old = span.textContent;
+  span.textContent = "Copied timestamp!";
+  setTimeout(() => { span.textContent = old; }, 1200);
+}
+
+function fallbackCopyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (_) {}
+  document.body.removeChild(ta);
+}
+
+function toggleTileIcons() {
+  showTileIcons = !showTileIcons;
+  savedState.showTileIcons = showTileIcons;
+  saveState();
+  const grid = document.getElementById("activeTileGrid");
+  const btn = document.getElementById("iconToggleBtn");
+  if (grid) grid.classList.toggle("hide-icons", !showTileIcons);
+  if (btn) {
+    btn.classList.toggle("lock-active", showTileIcons);
+    btn.textContent = showTileIcons ? "🎨 Icons On" : "🎨 Icons Off";
+  }
+}
+
+function openResetModal() {
+  document.getElementById("resetModal").classList.add("open");
+}
+
+function closeResetModal() {
+  document.getElementById("resetModal").classList.remove("open");
+}
+
+function confirmResetProgress() {
   const keepTheme = savedState.theme;
   const keepIdx = activeIdx;
-  savedState = { theme: keepTheme, activeIdx: keepIdx, centerLocked: true };
+  savedState = { theme: keepTheme, activeIdx: keepIdx, centerLocked: true, showTileIcons: true };
   centerLocked = true;
+  showTileIcons = true;
   saveState();
+  closeResetModal();
   render();
 }
 
@@ -2016,11 +2815,11 @@ function updateCenterLockUI() {
   if (vp) vp.classList.toggle("locked", centerLocked);
   if (btn) {
     btn.classList.toggle("lock-active", centerLocked);
-    btn.textContent = centerLocked ? "🔒 Center Locked" : "🔓 Center Map";
+    btn.textContent = centerLocked ? "🔒 Locked" : "🔓 Free Pan";
   }
   if (hint) {
     hint.textContent = centerLocked
-      ? "Locked on Center • Zoom • Tap Tile to Pin"
+      ? "Click Map Badge or Legend to Filter • Tap Tile to Pin"
       : "Free Pan • Drag or Scroll • Tap Tile to Pin";
   }
 }
@@ -2042,9 +2841,10 @@ function syncExtendedGrid() {
 
   const mapCfg = PROPERTIES[activeIdx].tileMap;
   const scaledCell = Math.max(6, Math.round(mapCfg.cellPx * zoomScale * 10) / 10);
+  grid.style.setProperty("--cell-px", `${scaledCell}px`);
   grid.style.gridTemplateColumns = `repeat(${mapCfg.cols}, ${scaledCell}px)`;
   grid.style.gridTemplateRows = `repeat(${mapCfg.rows}, ${scaledCell}px)`;
-  grid.style.fontSize = `${Math.max(6, Math.round(scaledCell * 0.35))}px`;
+  grid.style.fontSize = `${Math.max(6, Math.round(scaledCell * 0.32))}px`;
 
   if (label) label.textContent = `${Math.round(zoomScale * 100)}%`;
 
@@ -2079,7 +2879,7 @@ function fitZoom() {
   const mapCfg = PROPERTIES[activeIdx].tileMap;
   if (!vp) return;
   const rawW = mapCfg.cols * mapCfg.cellPx + 32;
-  const rawH = mapCfg.rows * mapCfg.cellPx + 32;
+  const rawH = mapCfg.rows * mapCfg.cellPx + 54;
   const fitX = (vp.clientWidth - 12) / rawW;
   const fitY = (vp.clientHeight - 12) / rawH;
   zoomScale = Math.min(1.35, Math.max(0.35, Math.min(fitX, fitY)));
@@ -2097,41 +2897,57 @@ function resetZoom() {
   syncExtendedGrid();
 }
 
+function setInspectorContent(info, fnKey, isPinned) {
+  const inspector = document.getElementById("tileInspector");
+  if (!inspector) return;
+  const p = PROPERTIES[activeIdx];
+  const svgHtml = `<span class="inspector-icon">${getIconSvg(fnKey || p.iconKey)}</span>`;
+  inspector.innerHTML = `
+    <div class="inspector-left">${svgHtml}<span>${info}</span></div>
+    ${isPinned ? `<button class="pin-badge" onclick="clearPin()">Pinned ✕</button>` : ""}
+  `;
+}
+
 function clearPin() {
   pinnedInfo = null;
   document.querySelectorAll("#activeTileGrid .tile-cell.pinned").forEach(c => c.classList.remove("pinned"));
-  const inspector = document.getElementById("tileInspector");
-  if (inspector) {
-    inspector.innerHTML = `<span>Tap or hover any block on the grid to pin its dimensions, slot filters, and route tip.</span>`;
-  }
+  setInspectorContent("Tap or hover any block on the grid to inspect its function, filters, and route tip.", PROPERTIES[activeIdx].iconKey, false);
 }
 
-function renderTileMap(mapCfg) {
+function renderTileMap(prop) {
+  const mapCfg = prop.tileMap;
   const { cols, rows, cellPx, walls, specialTiles, items, legend } = mapCfg;
   const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
 
   walls.forEach(([x, y]) => {
     if (grid[y] && x < cols) {
-      grid[y][x] = { bg: "#1e293b", label: "", info: "Interior / Exterior Wall", skip: false };
+      grid[y][x] = { bg: "#1e293b", label: "", info: "Interior / Exterior Wall", fn: null, minDim: 1, skip: false };
     }
   });
 
   specialTiles.forEach(st => {
+    const fnKey = detectTileFunction(st, prop.id);
+    const shouldMerge = !!st.label;
     for (let dy = 0; dy < st.h; dy++) {
       for (let dx = 0; dx < st.w; dx++) {
         grid[st.y + dy][st.x + dx] = {
           bg: st.color,
           label: dx === 0 && dy === 0 && st.label ? st.label : "",
-          colSpan: dx === 0 && dy === 0 && st.label ? st.w : 1,
-          rowSpan: dx === 0 && dy === 0 && st.label ? st.h : 1,
+          colSpan: dx === 0 && dy === 0 && shouldMerge ? st.w : 1,
+          rowSpan: dx === 0 && dy === 0 && shouldMerge ? st.h : 1,
           info: st.info,
-          skip: st.label ? !(dx === 0 && dy === 0) : false
+          fn: fnKey,
+          showIcon: dx === 0 && dy === 0 && (shouldMerge || fnKey === "door" || fnKey === "window"),
+          minDim: shouldMerge ? Math.min(st.w, st.h) : 1,
+          skip: shouldMerge ? !(dx === 0 && dy === 0) : false
         };
       }
     }
   });
 
   items.forEach(it => {
+    const fnKey = detectTileFunction(it, prop.id);
+    const minDim = Math.min(it.w, it.h);
     for (let dy = 0; dy < it.h; dy++) {
       for (let dx = 0; dx < it.w; dx++) {
         grid[it.y + dy][it.x + dx] = {
@@ -2140,6 +2956,9 @@ function renderTileMap(mapCfg) {
           colSpan: dx === 0 && dy === 0 ? it.w : 1,
           rowSpan: dx === 0 && dy === 0 ? it.h : 1,
           info: it.info,
+          fn: fnKey,
+          showIcon: dx === 0 && dy === 0 && !!fnKey,
+          minDim,
           skip: !(dx === 0 && dy === 0)
         };
       }
@@ -2157,23 +2976,34 @@ function renderTileMap(mapCfg) {
         const spanStyle = (cell.colSpan > 1 || cell.rowSpan > 1)
           ? `grid-column: span ${cell.colSpan}; grid-row: span ${cell.rowSpan};`
           : "";
-        cellsHtml += `<div class="tile-cell" style="background:${cell.bg};${spanStyle}" data-info="${cell.info.replace(/"/g, '&quot;')}">${cell.label}</div>`;
+        const iconScale = cell.minDim >= 3 ? 1.45 : cell.minDim === 2 ? 0.92 : 0.68;
+        const iconHtml = (cell.showIcon && cell.fn)
+          ? `<span class="tile-icon" style="--icon-scale:${iconScale};">${getIconSvg(cell.fn)}</span>`
+          : "";
+        const lblHtml = cell.label ? `<span class="tile-label">${cell.label}</span>` : "";
+        const fnAttr = cell.fn ? ` data-fn="${cell.fn}"` : "";
+        cellsHtml += `<div class="tile-cell" style="background:${cell.bg};${spanStyle}"${fnAttr} data-info="${cell.info.replace(/"/g, '&quot;')}">${iconHtml}${lblHtml}</div>`;
       }
     }
   }
 
-  const legendHtml = legend.map(l =>
-    `<span><i class="swatch" style="background:${l.color};"></i>${l.label}</span>`
-  ).join("");
+  const legendHtml = legend.map(l => `
+    <button class="legend-btn" data-fn="${l.fn || ""}" onclick="toggleLegendHighlight('${l.fn || ""}')" title="Click to highlight ${l.label} on the floor plan">
+      <i class="swatch" style="background:${l.color};"></i>
+      ${l.fn ? getIconSvg(l.fn) : ""}
+      <span>${l.label}</span>
+    </button>
+  `).join("");
 
   const initialCell = Math.max(6, Math.round(cellPx * zoomScale * 10) / 10);
 
   return `
     <div class="tile-map-wrap">
       <div class="zoom-toolbar">
-        <span id="mapHint">Locked on Center • Zoom • Tap Tile to Pin</span>
+        <span id="mapHint">Click Map Badge or Legend to Filter • Tap Tile to Pin</span>
         <div class="zoom-controls">
-          <button class="zoom-btn lock-active" id="centerLockBtn" onclick="toggleCenterLock()" title="Lock or Unlock Center Position">🔒 Center Locked</button>
+          <button class="zoom-btn ${showTileIcons ? "lock-active" : ""}" id="iconToggleBtn" onclick="toggleTileIcons()" title="Show or Hide Station Icons on Map">${showTileIcons ? "🎨 Icons On" : "🎨 Icons Off"}</button>
+          <button class="zoom-btn lock-active" id="centerLockBtn" onclick="toggleCenterLock()" title="Lock or Unlock Center Position">🔒 Locked</button>
           <button class="zoom-btn" onclick="changeZoom(-0.12)" title="Zoom Out">−</button>
           <span class="zoom-level" id="zoomLevel">${Math.round(zoomScale * 100)}%</span>
           <button class="zoom-btn" onclick="changeZoom(0.12)" title="Zoom In">+</button>
@@ -2181,15 +3011,24 @@ function renderTileMap(mapCfg) {
           <button class="zoom-btn" onclick="resetZoom()" title="Default Zoom & Center">100%</button>
         </div>
       </div>
-      <div class="map-viewport locked" id="mapViewport">
-        <div class="zoom-stage" id="zoomStage">
-          <div class="tile-grid" id="activeTileGrid" style="grid-template-columns: repeat(${cols}, ${initialCell}px); grid-template-rows: repeat(${rows}, ${initialCell}px); font-size: ${Math.max(6, Math.round(initialCell * 0.35))}px;">
-            ${cellsHtml}
+      <div class="map-viewport-shell">
+        <button class="map-role-badge" id="mapRoleBadge" onclick="togglePrimaryMapHighlight()" title="Click to highlight this property's core functional equipment">
+          ${getIconSvg(prop.iconKey)}
+          <span>${prop.role}</span>
+        </button>
+        <div class="map-viewport locked" id="mapViewport">
+          <div class="zoom-stage" id="zoomStage">
+            <div class="tile-grid ${showTileIcons ? "" : "hide-icons"}" id="activeTileGrid" style="--cell-px:${initialCell}px; grid-template-columns: repeat(${cols}, ${initialCell}px); grid-template-rows: repeat(${rows}, ${initialCell}px); font-size: ${Math.max(6, Math.round(initialCell * 0.32))}px;">
+              ${cellsHtml}
+            </div>
           </div>
         </div>
       </div>
       <div class="tile-inspector" id="tileInspector">
-        <span>Tap or hover any block on the grid to pin its dimensions, slot filters, and route tip.</span>
+        <div class="inspector-left">
+          <span class="inspector-icon">${getIconSvg(prop.iconKey)}</span>
+          <span>Tap or hover any block on the grid to inspect its function, filters, and route tip.</span>
+        </div>
       </div>
       <div class="legend">${legendHtml}</div>
     </div>
@@ -2271,15 +3110,15 @@ function bindMapInteractions() {
     vp.scrollTop = dragScrollTop - (y - dragStartY);
   }, { passive: true });
 
-  const inspector = document.getElementById("tileInspector");
   document.querySelectorAll("#activeTileGrid .tile-cell").forEach(el => {
     el.addEventListener("mouseenter", () => {
       if (pinnedInfo) return;
-      inspector.textContent = el.getAttribute("data-info");
+      setInspectorContent(el.getAttribute("data-info"), el.getAttribute("data-fn"), false);
     });
 
     el.addEventListener("click", () => {
       const info = el.getAttribute("data-info");
+      const fnKey = el.getAttribute("data-fn");
       if (el.classList.contains("pinned")) {
         clearPin();
         return;
@@ -2287,10 +3126,11 @@ function bindMapInteractions() {
       document.querySelectorAll("#activeTileGrid .tile-cell.pinned").forEach(c => c.classList.remove("pinned"));
       el.classList.add("pinned");
       pinnedInfo = info;
-      inspector.innerHTML = `<span>${info}</span><button class="pin-badge" onclick="clearPin()">Pinned ✕</button>`;
+      setInspectorContent(info, fnKey, true);
     });
   });
 
+  syncSpotlightAndHighlights();
   requestAnimationFrame(fitZoom);
 }
 
@@ -2300,26 +3140,37 @@ function renderNav() {
   PROPERTIES.forEach((p, idx) => {
     const btn = document.createElement("button");
     btn.className = "nav-btn" + (idx === activeIdx ? " active" : "");
-    btn.innerHTML = `<span>${p.name}</span><span class="sub">${p.role}</span>`;
-    btn.onclick = () => {
-      activeIdx = idx;
-      savedState.activeIdx = idx;
-      centerLocked = true;
-      savedState.centerLocked = true;
-      saveState();
-      pinnedInfo = null;
-      zoomScale = PROPERTIES[activeIdx].tileMap.defaultZoom || 1.0;
-      render();
-    };
+    btn.innerHTML = `
+      <span class="nav-left">
+        <span class="nav-icon-wrap">${getIconSvg(p.iconKey)}</span>
+        <span>${p.name}</span>
+      </span>
+      <span class="sub">${p.role}</span>
+    `;
+    btn.onclick = () => selectProperty(idx);
     nav.appendChild(btn);
   });
 }
 
 function render() {
   renderNav();
+  updateEmpireStatsBox();
   const p = PROPERTIES[activeIdx];
   document.getElementById("title").textContent = p.name;
-  document.getElementById("subtitle").textContent = p.timestamp;
+  document.getElementById("propTitleIconSlot").innerHTML = getIconSvg(p.iconKey);
+  document.getElementById("mapHeaderIcon").innerHTML = getIconSvg(p.iconKey);
+
+  document.getElementById("subtitle").innerHTML = `
+    <button class="sub-chip" onclick="copyChapterInfo(this)" title="Click to copy video timestamp & chapter name">
+      ${getIconSvg("video")}
+      <span class="chip-text">${p.chapterTime}</span>
+    </button>
+    <button class="sub-chip" id="subRoleChip" onclick="toggleFunctionSpotlight()" title="Click to view pipeline & highlight key stations on the map">
+      ${getIconSvg(p.iconKey)}
+      <span>${p.chapterDesc}</span>
+    </button>
+  `;
+
   document.getElementById("statPills").innerHTML = `
     <div class="pill">Setup Cost: <strong>${p.cost}</strong></div>
     <div class="pill">Staff: <strong>${p.staffSummary}</strong></div>
@@ -2327,7 +3178,7 @@ function render() {
 
   const layoutBox = document.getElementById("layoutContainer");
   document.getElementById("mapTag").textContent = `${p.tileMap.cols}×${p.tileMap.rows} Interactive Grid`;
-  layoutBox.innerHTML = renderTileMap(p.tileMap);
+  layoutBox.innerHTML = renderTileMap(p);
   bindMapInteractions();
 
   document.getElementById("filtersContainer").innerHTML = p.filters.map(f => `
@@ -2366,6 +3217,7 @@ function render() {
   document.getElementById("userNotes").value = savedState[`note_${p.id}`] || "";
 }
 
+initStaticIcons();
 applyTheme(savedState.theme || "dark");
 render();
 </script>
