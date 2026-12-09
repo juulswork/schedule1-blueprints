@@ -2,7 +2,16 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" id="metaThemeColor" content="#0b1120" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="S1 Blueprints" />
+<meta name="application-name" content="S1 Blueprints" />
+<link rel="icon" id="appFavicon" type="image/png" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
+<link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
+<link rel="manifest" id="appManifest" />
 <title>Schedule 1 Guide by @NeRdYViKiN</title>
 <style>
   :root,
@@ -49,6 +58,11 @@
   * {
     box-sizing: border-box;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, input[type="checkbox"] {
+    touch-action: manipulation;
   }
 
   body {
@@ -57,6 +71,10 @@
     color: var(--text);
     display: flex;
     min-height: 100vh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
@@ -81,22 +99,45 @@
     padding: 0 6px 12px;
     border-bottom: 1px solid var(--border);
     margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 3px;
+    flex-shrink: 0;
+    object-fit: contain;
   }
 
   .brand h1 {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     margin: 0;
     color: var(--accent);
+    line-height: 1.2;
   }
 
   .brand p {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--muted);
-    margin: 4px 0 0;
+    margin: 3px 0 0;
   }
 
-  /* Theme Toggle Switch */
-  .theme-toggle {
+  /* Sidebar Utility Controls */
+  .sidebar-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .theme-toggle,
+  .install-toggle {
     width: 100%;
     background: var(--panel-alt);
     border: 1px solid var(--border);
@@ -109,11 +150,11 @@
     justify-content: space-between;
     font-size: 0.82rem;
     font-weight: 600;
-    margin-bottom: 4px;
     transition: 0.15s;
   }
 
-  .theme-toggle:hover {
+  .theme-toggle:hover,
+  .install-toggle:hover {
     border-color: var(--accent);
   }
 
@@ -270,6 +311,19 @@
       width: 100%;
       height: auto;
       position: static;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-controls {
+      flex-direction: row;
+    }
+    .nav-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+    }
+    .main {
+      padding: 16px;
     }
     .grid-2 {
       grid-template-columns: minmax(0, 1fr);
@@ -281,6 +335,12 @@
     .row-operations .card {
       height: auto;
       max-height: 420px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .sidebar-controls {
+      flex-direction: column;
     }
   }
 
@@ -326,6 +386,7 @@
     flex-direction: column;
     gap: 8px;
     padding-right: 4px;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Interactive 2D Tile Map */
@@ -370,7 +431,7 @@
     background: var(--panel);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 5px;
     cursor: pointer;
     font-weight: 700;
@@ -396,7 +457,7 @@
     color: var(--accent);
     background: var(--panel);
     border: 1px solid var(--border);
-    padding: 3px 6px;
+    padding: 4px 6px;
     border-radius: 5px;
   }
 
@@ -415,6 +476,7 @@
     display: flex;
     cursor: grab;
     position: relative;
+    -webkit-overflow-scrolling: touch;
   }
 
   .map-viewport.locked {
@@ -486,7 +548,7 @@
   .pin-badge {
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 2px 7px;
+    padding: 3px 8px;
     border-radius: 4px;
     background: var(--accent-dim);
     color: var(--accent);
@@ -654,20 +716,113 @@
     outline: 1px solid var(--accent);
     border-color: var(--accent);
   }
+
+  /* Mobile / Tablet Install Helper Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    max-width: 440px;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .modal-head-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .modal-head-title img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 3px;
+  }
+
+  .modal-head h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  .modal-close {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .install-platform {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .install-platform strong {
+    color: var(--blue);
+    display: block;
+    margin-bottom: 4px;
+  }
 </style>
 </head>
 <body>
 
 <div class="sidebar">
   <div class="brand">
-    <h1>Schedule 1 Blueprints</h1>
-    <p>NeRdYViKiN $30M+ Empire Guide</p>
+    <img class="brand-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" alt="S1 Blueprints Icon" />
+    <div>
+      <h1>Schedule 1 Blueprints</h1>
+      <p>NeRdYViKiN $30M+ Empire Guide</p>
+    </div>
   </div>
 
-  <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch between Dark Mode and Light Mode">
-    <span id="themeLabel">🌙 Dark Mode</span>
-    <span class="theme-pill" id="themeAction">Turn Off</span>
-  </button>
+  <div class="sidebar-controls">
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Switch between Dark Mode and Light Mode">
+      <span id="themeLabel">🌙 Dark Mode</span>
+      <span class="theme-pill" id="themeAction">Turn Off</span>
+    </button>
+
+    <button class="install-toggle" id="installAppBtn" onclick="handleInstallClick()" title="Install as an App on Phone or Tablet">
+      <span>📲 Install App</span>
+      <span class="theme-pill" id="installBadge">Add Shortcut</span>
+    </button>
+  </div>
 
   <div class="nav-list" id="navContainer"></div>
   <button class="reset-btn" onclick="resetProgress()">Reset Checklists to Defaults</button>
@@ -732,7 +887,117 @@
   </div>
 </div>
 
+<!-- Install Guide Modal for iOS / Android -->
+<div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeInstallModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-title">
+        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" alt="App Shortcut Icon" />
+        <h4>Install as Mobile / Tablet App</h4>
+      </div>
+      <button class="modal-close" onclick="closeInstallModal()">✕</button>
+    </div>
+    <div class="install-platform">
+      <strong>iPhone &amp; iPad (Safari)</strong>
+      1. Tap the <b>Share</b> button (square with upward arrow) in Safari's toolbar.<br/>
+      2. Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.
+    </div>
+    <div class="install-platform">
+      <strong>Android Phone &amp; Tablet (Chrome / Edge / Samsung Internet)</strong>
+      1. Tap the <b>⋮ Menu</b> icon in the top-right corner.<br/>
+      2. Tap <b>Add to home screen</b> (or <b>Install app</b>) and confirm <b>Install</b>.
+    </div>
+    <div style="font-size:0.76rem; color:var(--muted);">
+      Once added, the guide launches full-screen from your Home Screen with its PNG map shortcut icon and keeps your checklist progress saved on your device.
+    </div>
+  </div>
+</div>
+
 <script>
+/* Free Online Open-Source PNG Icon (OpenMoji CC BY-SA 4.0 via jsDelivr CDN) */
+const APP_ICON_PNG_URL = "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png";
+
+function initPWA() {
+  try {
+    const appleIconEl = document.getElementById("appleTouchIcon");
+    const faviconEl = document.getElementById("appFavicon");
+    if (appleIconEl) appleIconEl.href = APP_ICON_PNG_URL;
+    if (faviconEl) faviconEl.href = APP_ICON_PNG_URL;
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    const scopeUrl = baseUrl.replace(/[^/]*$/, "");
+
+    const manifest = {
+      name: "Schedule 1 Blueprints",
+      short_name: "S1 Blueprints",
+      description: "Interactive floor plans, storage filters, equipment checklists, and worker routes for Schedule 1.",
+      start_url: baseUrl,
+      scope: scopeUrl || "/",
+      display: "standalone",
+      orientation: "any",
+      background_color: "#0b1120",
+      theme_color: "#10b981",
+      icons: [
+        {
+          src: APP_ICON_PNG_URL,
+          sizes: "618x618",
+          type: "image/png",
+          purpose: "any maskable"
+        }
+      ]
+    };
+
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(blob);
+    const manifestEl = document.getElementById("appManifest");
+    if (manifestEl) manifestEl.href = manifestUrl;
+  } catch (err) {
+    console.warn("PWA setup skipped:", err);
+  }
+}
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const badge = document.getElementById("installBadge");
+  if (badge) badge.textContent = "Install Now";
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "none";
+});
+
+function handleInstallClick() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.finally(() => {
+      deferredInstallPrompt = null;
+    });
+    return;
+  }
+  const modal = document.getElementById("installModal");
+  if (modal) modal.classList.add("open");
+}
+
+function closeInstallModal() {
+  const modal = document.getElementById("installModal");
+  if (modal) modal.classList.remove("open");
+}
+
+/* Hide install button if already launched in standalone app mode */
+if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+  window.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("installAppBtn");
+    if (btn) btn.style.display = "none";
+  });
+}
+
+initPWA();
+
 const PROPERTIES = [
   {
     id: "motel",
@@ -1697,12 +1962,15 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const label = document.getElementById("themeLabel");
   const action = document.getElementById("themeAction");
+  const metaTheme = document.getElementById("metaThemeColor");
   if (theme === "light") {
     label.textContent = "☀️ Light Mode";
     action.textContent = "Dark Mode";
+    if (metaTheme) metaTheme.setAttribute("content", "#f1f5f9");
   } else {
     label.textContent = "🌙 Dark Mode";
     action.textContent = "Turn Off";
+    if (metaTheme) metaTheme.setAttribute("content", "#0b1120");
   }
 }
 
@@ -1752,8 +2020,8 @@ function updateCenterLockUI() {
   }
   if (hint) {
     hint.textContent = centerLocked
-      ? "Locked on Center • Scroll to Zoom • Click Tile to Pin"
-      : "Free Pan • Scroll to Zoom • Click Center Map to Lock";
+      ? "Locked on Center • Zoom • Tap Tile to Pin"
+      : "Free Pan • Drag or Scroll • Tap Tile to Pin";
   }
 }
 
@@ -1834,7 +2102,7 @@ function clearPin() {
   document.querySelectorAll("#activeTileGrid .tile-cell.pinned").forEach(c => c.classList.remove("pinned"));
   const inspector = document.getElementById("tileInspector");
   if (inspector) {
-    inspector.innerHTML = `<span>Hover to preview or click any block on the grid to pin its dimensions, slot filters, and route tip.</span>`;
+    inspector.innerHTML = `<span>Tap or hover any block on the grid to pin its dimensions, slot filters, and route tip.</span>`;
   }
 }
 
@@ -1903,7 +2171,7 @@ function renderTileMap(mapCfg) {
   return `
     <div class="tile-map-wrap">
       <div class="zoom-toolbar">
-        <span id="mapHint">Locked on Center • Scroll to Zoom • Click Tile to Pin</span>
+        <span id="mapHint">Locked on Center • Zoom • Tap Tile to Pin</span>
         <div class="zoom-controls">
           <button class="zoom-btn lock-active" id="centerLockBtn" onclick="toggleCenterLock()" title="Lock or Unlock Center Position">🔒 Center Locked</button>
           <button class="zoom-btn" onclick="changeZoom(-0.12)" title="Zoom Out">−</button>
@@ -1921,7 +2189,7 @@ function renderTileMap(mapCfg) {
         </div>
       </div>
       <div class="tile-inspector" id="tileInspector">
-        <span>Hover to preview or click any block on the grid to pin its dimensions, slot filters, and route tip.</span>
+        <span>Tap or hover any block on the grid to pin its dimensions, slot filters, and route tip.</span>
       </div>
       <div class="legend">${legendHtml}</div>
     </div>
@@ -1929,6 +2197,12 @@ function renderTileMap(mapCfg) {
 }
 
 window.addEventListener("mouseup", () => {
+  isDraggingMap = false;
+  const vp = document.getElementById("mapViewport");
+  if (vp) vp.classList.remove("dragging");
+});
+
+window.addEventListener("touchend", () => {
   isDraggingMap = false;
   const vp = document.getElementById("mapViewport");
   if (vp) vp.classList.remove("dragging");
@@ -1978,6 +2252,24 @@ function bindMapInteractions() {
     vp.scrollLeft = dragScrollLeft - (x - dragStartX);
     vp.scrollTop = dragScrollTop - (y - dragStartY);
   });
+
+  vp.addEventListener("touchstart", (e) => {
+    if (centerLocked || e.touches.length !== 1) return;
+    isDraggingMap = true;
+    vp.classList.add("dragging");
+    dragStartX = e.touches[0].pageX - vp.offsetLeft;
+    dragStartY = e.touches[0].pageY - vp.offsetTop;
+    dragScrollLeft = vp.scrollLeft;
+    dragScrollTop = vp.scrollTop;
+  }, { passive: true });
+
+  vp.addEventListener("touchmove", (e) => {
+    if (!isDraggingMap || centerLocked || e.touches.length !== 1) return;
+    const x = e.touches[0].pageX - vp.offsetLeft;
+    const y = e.touches[0].pageY - vp.offsetTop;
+    vp.scrollLeft = dragScrollLeft - (x - dragStartX);
+    vp.scrollTop = dragScrollTop - (y - dragStartY);
+  }, { passive: true });
 
   const inspector = document.getElementById("tileInspector");
   document.querySelectorAll("#activeTileGrid .tile-cell").forEach(el => {
