@@ -1821,3 +1821,63 @@ tr.vendor-group-row td {
     min-height: 36px;
   }
 }
+
+
+/* Sidebar Creator & Repository Links */
+.sidebar-links {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-link-btn {
+  text-decoration: none;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 9px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: 0.15s;
+}
+
+.sidebar-link-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-link-logo {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .sidebar-link-logo {
+  filter: invert(1);
+}
+
+.sidebar-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.sidebar-link-meta {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.sidebar-links + .reset-btn {
+  margin-top: 0;
+}
