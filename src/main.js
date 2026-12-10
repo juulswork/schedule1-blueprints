@@ -12,6 +12,8 @@ let savedState = loadValidatedState(PROPERTIES.length);
 let activeIdx = savedState.activeIdx;
 let activeHighlightFns = null;
 let spotlightOpen = false;
+let batchMultiplier = 1;
+let groupStockByVendor = false;
 let noteSaveTimer = null;
 let resetConfirmTimer = null;
 let resizeTimer = null;
@@ -242,6 +244,111 @@ function copyChapterInfo(btn) {
 }
 
 /* =========================================================================
+ * BATCH RESTOCK CALCULATOR
+ * ========================================================================= */
+function formatScaledNumber(num) {
+  const rounded = Math.round(num * 100) / 100;
+  return Number.isInteger(rounded) ? rounded.toLocaleString() : String(rounded);
+}
+
+function calculateBatchQty(rawQty, mult) {
+  const clean = String(rawQty || "").trim();
+  if (!clean || mult === 1) {
+    return { display: clean, isNumeric: /\d/.test(clean) };
+  }
+  const hasDigits = /\d/.test(clean);
+  if (!hasDigits) {
+    return { display: clean, isNumeric: false };
+  }
+  const scaled = clean.replace(/\d+(?:\.\d+)?/g, (match) => {
+    const val = parseFloat(match);
+    return Number.isNaN(val) ? match : formatScaledNumber(val * mult);
+  });
+  return { display: scaled, isNumeric: true };
+}
+
+function renderStockingTable(p) {
+  const stockBody = document.getElementById("stockBody");
+  if (!stockBody) return;
+
+  const rows = p.stocking.map((s, i) => {
+    const checked = Boolean(savedState[`${p.id}_st_${i}`]);
+    const calc = calculateBatchQty(s.qty, batchMultiplier);
+    const isScaled = batchMultiplier !== 1 && calc.isNumeric;
+    const baseHint = isScaled ? `<span class="qty-base-hint">base: ${escapeHTML(s.qty)}</span>` : "";
+
+    return {
+      vendor: s.vendor,
+      html: `<tr class="${checked ? "done" : ""}">
+        <td><input type="checkbox" ${checked ? "checked" : ""} data-chk-prop="${escapeHTML(p.id)}" data-chk-type="st" data-chk-idx="${i}" /></td>
+        <td>${escapeHTML(s.name)}<span class="vendor-tag">${escapeHTML(s.vendor)}</span></td>
+        <td>
+          <span class="qty-badge${isScaled ? " multiplied" : ""}">${escapeHTML(calc.display)}</span>
+          ${baseHint}
+        </td>
+      </tr>`
+    };
+  });
+
+  if (!groupStockByVendor) {
+    stockBody.innerHTML = rows.map((r) => r.html).join("");
+    return;
+  }
+
+  const grouped = new Map();
+  rows.forEach((r) => {
+    if (!grouped.has(r.vendor)) grouped.set(r.vendor, []);
+    grouped.get(r.vendor).push(r.html);
+  });
+
+  const out = [];
+  grouped.forEach((groupRows, vendorName) => {
+    out.push(`<tr class="vendor-group-row"><td colspan="3">📍 ${escapeHTML(vendorName)} (${groupRows.length})</td></tr>`);
+    out.push(...groupRows);
+  });
+  stockBody.innerHTML = out.join("");
+}
+
+function setBatchMultiplier(nextMult) {
+  const clamped = Math.min(50, Math.max(0.5, Number.isFinite(nextMult) ? nextMult : 1));
+  batchMultiplier = Math.round(clamped * 100) / 100;
+
+  const inputEl = document.getElementById("batchMultInput");
+  if (inputEl && Number(inputEl.value) !== batchMultiplier) {
+    inputEl.value = String(batchMultiplier);
+  }
+
+  document.querySelectorAll(".batch-pill[data-batch-mult]").forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.dataset.batchMult) === batchMultiplier);
+  });
+
+  renderStockingTable(PROPERTIES[activeIdx]);
+}
+
+function copyBatchShoppingList(btn) {
+  const p = PROPERTIES[activeIdx];
+  const header = `${p.name} — Restock Order (${batchMultiplier}× Batch)`;
+  const lines = p.stocking.map((s) => {
+    const calc = calculateBatchQty(s.qty, batchMultiplier);
+    return `• [${s.vendor}] ${s.name}: ${calc.display}`;
+  });
+  const text = [header, ...lines].join("\n");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    btn.classList.add("active");
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove("active");
+    }, 1300);
+  }
+}
+
+/* =========================================================================
  * RENDER PIPELINE
  * ========================================================================= */
 function renderNav() {
@@ -337,14 +444,7 @@ function render() {
     </tr>`;
   }).join("");
 
-  document.getElementById("stockBody").innerHTML = p.stocking.map((s, i) => {
-    const checked = Boolean(savedState[`${p.id}_st_${i}`]);
-    return `<tr class="${checked ? "done" : ""}">
-      <td><input type="checkbox" ${checked ? "checked" : ""} data-chk-prop="${escapeHTML(p.id)}" data-chk-type="st" data-chk-idx="${i}" /></td>
-      <td>${escapeHTML(s.name)}<span class="vendor-tag">${escapeHTML(s.vendor)}</span></td>
-      <td><span class="qty-badge">${escapeHTML(s.qty)}</span></td>
-    </tr>`;
-  }).join("");
+  renderStockingTable(p);
 
   document.getElementById("routesContainer").innerHTML = p.routes.map((r) => `
     <div class="route-box">
@@ -455,6 +555,32 @@ function bindGlobalEvents() {
     }
     if (e.target.closest("#clearPinBtn")) {
       tileMap.clearPin();
+    }
+  });
+
+  document.getElementById("batchCalcBar").addEventListener("click", (e) => {
+    const pill = e.target.closest(".batch-pill[data-batch-mult]");
+    if (pill) {
+      setBatchMultiplier(Number(pill.dataset.batchMult));
+      return;
+    }
+    const vendorBtn = e.target.closest("#groupVendorBtn");
+    if (vendorBtn) {
+      groupStockByVendor = !groupStockByVendor;
+      vendorBtn.classList.toggle("active", groupStockByVendor);
+      renderStockingTable(PROPERTIES[activeIdx]);
+      return;
+    }
+    const copyBtn = e.target.closest("#copyStockListBtn");
+    if (copyBtn) {
+      copyBatchShoppingList(copyBtn);
+    }
+  });
+
+  document.getElementById("batchMultInput").addEventListener("input", (e) => {
+    const val = parseFloat(e.target.value);
+    if (!Number.isNaN(val) && val > 0) {
+      setBatchMultiplier(val);
     }
   });
 
