@@ -3513,9 +3513,3 @@
 </body>
 </html>
 ```
-
-### Summary of Security, Performance & Visual Upgrades
-- **Security Hardening:** Added a strict `Content-Security-Policy` and `Referrer-Policy` meta tag, wrapped all dynamic strings in `escapeHTML()`, eliminated inline `onclick="..."` handlers in favor of scoped event delegation, and added schema validation + `2,000`-character bounds on `localStorage` state.
-- **Performance Optimizations:** Replaced 1,400+ individual tile event listeners with two delegated listeners on `#activeTileGrid`, implemented partial DOM updates for checklist toggles (so checking items no longer rebuilds the floor map), upgraded map panning to Pointer Events with `requestAnimationFrame` throttling, and debounced personal note saves (`300ms`).
-- **Architectural Blueprint Redesign:** Introduced a subtle CAD dot-grid backdrop, frosted glass topbar, tabular monospace readouts, per-property completion bars in the sidebar, and *Midnight Blueprint* (Dark) / *Drafting Vellum* (Light) themes while keeping every property's raw 2D tile grid intact.
-```
