@@ -468,12 +468,13 @@ function render() {
  * GLOBAL DELEGATED EVENT LISTENERS
  * ========================================================================= */
 function bindGlobalEvents() {
-  document.getElementById("brandIconBtn").addEventListener("click", openEmpireModal);
-  document.getElementById("brandTitleHeading").addEventListener("click", openEmpireModal);
-  document.getElementById("brandSubBtn").addEventListener("click", () => {
+  document.getElementById("brandIconBtn").addEventListener("click", () => {
+    const iconBtn = document.getElementById("brandIconBtn");
+    popElement(iconBtn);
     const miniBox = document.getElementById("empireMiniStats");
     if (miniBox) miniBox.classList.toggle("open");
   });
+  document.getElementById("brandTitleHeading").addEventListener("click", openEmpireModal);
 
   document.getElementById("mobileDrawerToggleBtn").addEventListener("click", () => {
     const sidebar = document.getElementById("appSidebar");
@@ -557,6 +558,7 @@ function bindGlobalEvents() {
       tileMap.clearPin();
     }
   });
+
 
   document.getElementById("batchCalcBar").addEventListener("click", (e) => {
     const pill = e.target.closest(".batch-pill[data-batch-mult]");
