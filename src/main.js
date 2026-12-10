@@ -1,4 +1,3 @@
-import "./styles/main.css";
 import { PROPERTIES } from "./data/properties.js";
 import { escapeHTML, MAX_NOTE_LEN } from "./utils/security.js";
 import { loadValidatedState, persistState } from "./utils/storage.js";
