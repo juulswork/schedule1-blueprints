@@ -1,0 +1,57 @@
+:root {
+  /* Dark Emerald Theme (Default) */
+  --bg: #06120b;
+  --bg-grad-start: #0c2618;
+  --panel: #0b1c12;
+  --card: #102619;
+  --card-alt: #143020;
+  --border: #1e422e;
+  --text: #eaf6ef;
+  --muted: #8cb09a;
+  --accent: #22c55e;
+  --accent-bright: #4ade80;
+  --accent-soft: rgba(34, 197, 94, 0.16);
+  --green: #34d399;
+  --amber: #facc15;
+  --red: #f87171;
+  --purple: #6ee7b7;
+  --input-bg: #07140c;
+  --viewport-bg: #050f09;
+  --badge-bg: #153623;
+  --modal-backdrop: rgba(3, 10, 6, 0.78);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  /* Light Botanical Theme */
+  --bg: #eef7f1;
+  --bg-grad-start: #dcf0e4;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --card-alt: #f4fbf6;
+  --border: #cde4d6;
+  --text: #0f291a;
+  --muted: #4b705a;
+  --accent: #15803d;
+  --accent-bright: #16a34a;
+  --accent-soft: rgba(21, 128, 61, 0.11);
+  --green: #059669;
+  --amber: #b45309;
+  --red: #dc2626;
+  --purple: #0d9488;
+  --input-bg: #f6fbf8;
+  --viewport-bg: #e4f1e9;
+  --badge-bg: #e1f3e8;
+  --modal-backdrop: rgba(15, 41, 26, 0.55);
+  --shadow: 0 8px 24px rgba(15, 41, 26, 0.08);
+}
+
+@keyframes iconPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.pop-anim {
+  animation: iconPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
