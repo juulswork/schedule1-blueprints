@@ -139,9 +139,28 @@
         </span>
         <span class="tag" id="stockTag">Supply Run</span>
       </h3>
+      <div class="batch-calc-bar" id="batchCalcBar" aria-label="Batch Restock Calculator">
+        <div class="batch-calc-left">
+          <span class="batch-calc-label">Batch:</span>
+          <div class="batch-presets" role="group" aria-label="Quick batch multipliers">
+            <button type="button" class="batch-pill active" data-batch-mult="1">1×</button>
+            <button type="button" class="batch-pill" data-batch-mult="2">2×</button>
+            <button type="button" class="batch-pill" data-batch-mult="3">3×</button>
+            <button type="button" class="batch-pill" data-batch-mult="5">5×</button>
+          </div>
+          <label class="batch-input-wrap" title="Custom batch multiplier (0.5 to 50)">
+            <input type="number" id="batchMultInput" min="0.5" max="50" step="0.5" value="1" inputmode="decimal" aria-label="Custom batch multiplier" />
+            <span>×</span>
+          </label>
+        </div>
+        <div class="batch-calc-right">
+          <button type="button" class="batch-action-btn" id="groupVendorBtn" title="Group items by vendor">By Vendor</button>
+          <button type="button" class="batch-action-btn" id="copyStockListBtn" title="Copy multiplied shopping list">Copy List</button>
+        </div>
+      </div>
       <div class="card-scroll">
         <table>
-          <thead><tr><th style="width:34px;">✓</th><th>Item &amp; Vendor</th><th style="width:100px;">Qty</th></tr></thead>
+          <thead><tr><th style="width:34px;">✓</th><th>Item &amp; Vendor</th><th style="width:112px;">Qty</th></tr></thead>
           <tbody id="stockBody"></tbody>
         </table>
       </div>
