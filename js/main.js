@@ -1,3 +1,25 @@
+window.addEventListener("error", (event) => {
+  const main = document.querySelector(".main");
+  if (main) {
+    const box = document.createElement("pre");
+    box.style.cssText = "background:#3b0d0d;color:#fecaca;border:1px solid #f87171;padding:12px;border-radius:8px;margin-bottom:14px;white-space:pre-wrap;font-size:12px;";
+    box.textContent = `Script Error: ${event.message}\n${event.filename || ""}:${event.lineno || ""}`;
+    main.prepend(box);
+  }
+});
+
+window.addEventListener("unhandledrejection", (event) => {
+  const main = document.querySelector(".main");
+  if (main) {
+    const box = document.createElement("pre");
+    box.style.cssText = "background:#3b0d0d;color:#fecaca;border:1px solid #f87171;padding:12px;border-radius:8px;margin-bottom:14px;white-space:pre-wrap;font-size:12px;";
+    box.textContent = `Module Load Error: ${event.reason?.message || event.reason || "Unknown error"}`;
+    main.prepend(box);
+  }
+});
+
+
+
 /** Application entry point: boots persisted state, wires global DOM/PWA listeners, and renders on load. */
 
 import { PROPERTIES } from "./data/properties.js";
