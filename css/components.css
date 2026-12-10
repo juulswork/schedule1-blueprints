@@ -1,5 +1,5 @@
 .map-viewport {
-  background: var(--viewport-bg);
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0;
@@ -10,8 +10,8 @@
   position: relative;
   cursor: grab;
   user-select: none;
-  touch-action: none;
-  scrollbar-gutter: stable;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 .map-viewport.dragging {
@@ -24,20 +24,69 @@
   justify-content: center;
   min-width: 100%;
   min-height: 100%;
-  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
-  background-size: 16px 16px;
+  padding: 64px;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+    linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 .tile-grid {
   display: grid;
   gap: 1px;
-  background: #ffffff;
-  border: 2px solid #cbd5e1;
-  outline: 1px solid #0f172a;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  background: #cbd5e1;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.tile-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #0f172a;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 1px;
+  position: relative;
+  transition: filter 0.12s ease, opacity 0.16s ease, box-shadow 0.16s ease;
 }
 
 .tile-cell.floor-tile {
   background: #ffffff !important;
-  box-shadow: inset 0 0 0 0.5px #e2e8f0;
+}
+
+.tile-cell:hover {
+  filter: brightness(0.95);
+  box-shadow: inset 0 0 0 2px #0f172a;
+  z-index: 4;
+}
+
+.tile-cell.pinned {
+  box-shadow: inset 0 0 0 2.5px #15803d, 0 0 0 2px #22c55e;
+  z-index: 5;
+}
+
+.tile-cell.wall-tile {
+  cursor: default;
+}
+
+.tile-cell.wall-tile:hover {
+  filter: none;
+  box-shadow: none;
+}
+
+/* Keep colored tiles prominent when highlighting */
+.tile-grid.has-highlight .tile-cell:not(.wall-tile):not(.floor-tile):not(.highlighted) {
+  opacity: 0.35;
+}
+
+.tile-cell.highlighted {
+  opacity: 1 !important;
+  box-shadow: inset 0 0 0 2px #052e16, 0 0 0 1.5px #22c55e;
+  z-index: 3;
 }
