@@ -16,6 +16,54 @@
       "created_at": "2026-12-10T02:24:59.310Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "49dea5a3-db8f-405b-b088-f352f926a43d",
+      "role": "agent",
+      "content": "Added concise module headers, JSDoc blocks for exported functions, and brief \"why\" comments across the JavaScript modules while preserving formatting and existing behavior:\n\n- [main.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/main.js): Documented entry-point role, deferred PWA install prompt/iOS modal fallback, context preservation on progress reset, 300ms note auto-save debounce rationale, and standalone display-mode check.\n- [storage.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/storage.js): Documented module purpose, legacy storage key migration, JSDoc (with examples) for `formatTileLabel` and `validateStateObject`, strict key regex filtering rationale, and JSDoc for `escapeHTML`, `loadValidatedState`, `persistState`, and `exportStateBackup`.\n- [tileGrid.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/tileGrid.js): Documented module role, `bindMapInteractions` JSDoc, frame-deferred centering, `Ctrl`/`Cmd`+wheel zoom vs. native scroll, touch passthrough, 6px click-vs-drag threshold, rAF pan throttling, and hover freeze when pinned/dragging/touching.\n- [ui.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/ui.js): Documented module role, JSDoc for all exported render/interaction functions (with an example on `toggleChecklistItem`), animation-reset frame deferral in `popElement`, in-place tile highlight toggling in `syncSpotlightAndHighlights`, and intentional clipboard rejection handling in `copyChapterInfo`.\n- [icons.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/data/icons.js): Documented module role, `ICON_HEX` mapping, `iconUrl`, and `detectTileFunction` (including keyword priority, `\"storage\"` cold-AC special case, and usage example).\n- [properties.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/data/properties.js): Documented dataset purpose and 1-based `(x, y)` / `(w, h)` tile coordinate convention.\n\nVerification:\n- Ran `node --check` on all 6 modified files (`js/main.js`, `js/modules/*.js`, `js/data/*.js`); all passed with exit code `0`.\n\nNote: [tileGrid.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/tileGrid.js) currently defines only `bindMapInteractions` (left untouched per scope), though [main.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/main.js#L3) and [ui.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/ui.js#L6) also import `renderTileMap`, `changeZoom`, `resetZoom`, `fitZoom`, and `clearPin` from it.",
+      "status": "completed",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "fddcc77b-d905-47ab-9287-bf4c9231326e",
+      "created_at": "2026-12-10T02:27:11.362Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "0c76384b-367a-4ef2-b8c8-e67658dc0553",
+      "role": "user",
+      "content": "Add concise, helpful comments to this code:\n\n1. Module/file: one line on what it does and when to use it\n2. Public functions: purpose, parameters, return value, and one example if non-obvious\n3. Complex logic: short “why” or algorithm note, not a restatement of the code\n4. No comments for trivial getters or self-explanatory names\n\nPreserve style and formatting; only add comments that would help the next developer.",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-10T02:27:11.363Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "de7f9380-43f7-437e-897f-6c3ccbd4e9a9",
+      "role": "agent",
+      "content": "The requested comments are already in place across the JavaScript files in the repository (saved in commit `5ebf6d9` on `main`):\n\n- [main.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/main.js): Module header, deferred PWA install prompt / iOS modal fallback note, progress-reset context preservation note, 300ms note auto-save debounce rationale, and standalone display-mode check.\n- [storage.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/storage.js): Module header, legacy key migration note, JSDoc for `escapeHTML`, `formatTileLabel` (with example), `validateStateObject` (with example and key-regex security rationale), `loadValidatedState`, `persistState`, and `exportStateBackup`.\n- [tileGrid.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/tileGrid.js): Module header, `bindMapInteractions` JSDoc, frame-deferred centering, `Ctrl`/`Cmd`+wheel zoom vs. native scroll, touchscreen passthrough, 6px click-vs-drag threshold, rAF pan throttling, and hover freeze while pinned/dragging/touching.\n- [ui.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/ui.js): Module header, JSDoc for all exported functions (`toggleChecklistItem` includes an example), frame-deferred animation reset in `popElement`, in-place tile highlight toggling in `syncSpotlightAndHighlights`, and clipboard rejection handling in `copyChapterInfo`.\n- [icons.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/data/icons.js): Module header, `ICON_HEX` note, and JSDoc for `iconUrl` and `detectTileFunction` (with keyword-order rationale, `\"storage\"` cold-AC special case, and example).\n- [properties.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/data/properties.js): Module header and 1-based `(x, y)` / `(w, h)` tile grid coordinate note.\n\nVerified syntax with `node --check` on [main.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/main.js), [storage.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/storage.js), [tileGrid.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/tileGrid.js), [ui.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/modules/ui.js), [icons.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/data/icons.js), and [properties.js](https://github.com/juulswork/schedule1-blueprints/blob/main/js/data/properties.js); all passed.",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "0c76384b-367a-4ef2-b8c8-e67658dc0553",
+      "created_at": "2026-12-10T02:28:17.096Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "0b7a3be6-cc49-47ca-87af-d0f214c371fd",
+      "role": "user",
+      "content": "Generate a professional README for this project. Include:\n\n1. One-line description and 2–3 sentence overview\n2. Prerequisites and how to run (install, env vars, commands)\n3. Main features or modules (bullets)\n4. How to test and how to contribute (brief)\n5. License line if applicable\n\nUse the repo structure and tech stack you see; keep it accurate and scannable.",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-10T02:28:17.097Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
