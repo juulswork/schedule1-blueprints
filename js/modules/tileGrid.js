@@ -1,6 +1,8 @@
 import { iconUrl, detectTileFunction } from "../data/icons.js";
 import { escapeHTML, formatTileLabel } from "./storage.js";
 
+const MAP_PADDING_PX = 72;
+
 /* Pointer drag-to-pan state with rAF batching */
 let isDraggingMap = false;
 let dragPointerId = null;
@@ -27,8 +29,15 @@ export function applyRawGridScale(appState, prop) {
   if (label) label.textContent = `${Math.round(appState.zoomScale * 100)}%`;
 }
 
+export function centerMapInViewport() {
+  const vp = document.getElementById("mapViewport");
+  if (!vp) return;
+  vp.scrollLeft = Math.max(0, (vp.scrollWidth - vp.clientWidth) / 2);
+  vp.scrollTop = Math.max(0, (vp.scrollHeight - vp.clientHeight) / 2);
+}
+
 export function changeZoom(appState, prop, delta) {
-  appState.zoomScale = Math.min(2.4, Math.max(0.45, Math.round((appState.zoomScale + delta) * 100) / 100));
+  appState.zoomScale = Math.min(2.6, Math.max(0.45, Math.round((appState.zoomScale + delta) * 100) / 100));
   applyRawGridScale(appState, prop);
 }
 
@@ -36,17 +45,19 @@ export function fitZoom(appState, prop) {
   const vp = document.getElementById("mapViewport");
   const mapCfg = prop.tileMap;
   if (!vp) return;
-  const rawW = mapCfg.cols * mapCfg.cellPx + 36;
-  const rawH = mapCfg.rows * mapCfg.cellPx + 36;
-  const fitX = (vp.clientWidth - 8) / rawW;
-  const fitY = (vp.clientHeight - 8) / rawH;
-  appState.zoomScale = Math.min(1.4, Math.max(0.45, Math.min(fitX, fitY)));
+  const rawW = mapCfg.cols * mapCfg.cellPx + MAP_PADDING_PX * 2;
+  const rawH = mapCfg.rows * mapCfg.cellPx + MAP_PADDING_PX * 2;
+  const fitX = (vp.clientWidth - 24) / rawW;
+  const fitY = (vp.clientHeight - 24) / rawH;
+  appState.zoomScale = Math.min(1.5, Math.max(0.45, Math.min(fitX, fitY)));
   applyRawGridScale(appState, prop);
+  requestAnimationFrame(centerMapInViewport);
 }
 
 export function resetZoom(appState, prop) {
   appState.zoomScale = 1.0;
   applyRawGridScale(appState, prop);
+  requestAnimationFrame(centerMapInViewport);
 }
 
 export function setInspectorContent(prop, info, dimLabel, fnKey, isPinned) {
@@ -72,7 +83,7 @@ export function clearPin(appState, prop) {
   }
   setInspectorContent(
     prop,
-    "Drag to pan • Hover or tap any raw tile block to inspect its dimensions and slot filters.",
+    "Drag anywhere in the viewport or scroll to move freely • Hover or tap any tile to inspect.",
     "",
     prop.iconKey,
     false
@@ -143,7 +154,7 @@ export function renderTileMap(prop, zoomScale) {
       const cell = grid[y][x];
       if (cell && cell.skip) continue;
       if (!cell) {
-        parts.push(`<div class="tile-cell floor-tile" style="background:#f1f5f9;" data-dim="1×1" data-info="Open Floor Tile (${x}, ${y})"></div>`);
+        parts.push(`<div class="tile-cell floor-tile" style="background:#ffffff;" data-dim="1×1" data-info="Open Floor Tile (${x}, ${y})"></div>`);
       } else {
         const spanStyle = (cell.colSpan > 1 || cell.rowSpan > 1)
           ? `grid-column: span ${cell.colSpan}; grid-row: span ${cell.rowSpan};`
@@ -170,7 +181,7 @@ export function renderTileMap(prop, zoomScale) {
   return `
     <div class="tile-map-wrap">
       <div class="zoom-toolbar">
-        <span>Drag to Pan • Click Legend to Filter • Tap Tile to Pin</span>
+        <span>Free Pan • Scroll/Drag Anywhere • Click Legend to Filter • Tap Tile to Pin</span>
         <div class="zoom-controls">
           <button type="button" class="zoom-btn" data-zoom-action="out" title="Zoom Out">−</button>
           <span class="zoom-level" id="zoomLevel">${Math.round(zoomScale * 100)}%</span>
@@ -179,8 +190,8 @@ export function renderTileMap(prop, zoomScale) {
           <button type="button" class="zoom-btn" data-zoom-action="fit" title="Fit Entire Grid in View">Fit</button>
         </div>
       </div>
-      <div class="map-viewport" id="mapViewport">
-        <div class="raw-grid-stage">
+      <div class="map-viewport" id="mapViewport" tabindex="0">
+        <div class="raw-grid-stage" style="padding: ${MAP_PADDING_PX}px;">
           <div class="tile-grid" id="activeTileGrid" style="--cell-px:${initialCell}px; grid-template-columns: repeat(${cols}, ${initialCell}px); grid-template-rows: repeat(${rows}, ${initialCell}px); font-size: ${Math.max(7, Math.round(initialCell * 0.36))}px;">
             ${parts.join("")}
           </div>
@@ -189,7 +200,7 @@ export function renderTileMap(prop, zoomScale) {
       <div class="tile-inspector" id="tileInspector">
         <div class="inspector-left">
           <img class="inspector-icon" src="${iconUrl(prop.iconKey)}" alt="" decoding="async" />
-          <span>Drag to pan • Hover or tap any raw tile block to inspect its dimensions and slot filters.</span>
+          <span>Drag anywhere in the viewport or scroll to move freely • Hover or tap any tile to inspect.</span>
         </div>
       </div>
       <div class="legend" id="mapLegend">${legendHtml}</div>
@@ -202,10 +213,14 @@ export function bindMapInteractions(appState, prop, onAfterBind) {
   const grid = document.getElementById("activeTileGrid");
   if (!vp || !grid) return;
 
+  requestAnimationFrame(centerMapInViewport);
+
   vp.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.12 : -0.12;
-    changeZoom(appState, prop, delta);
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.12 : -0.12;
+      changeZoom(appState, prop, delta);
+    }
   }, { passive: false });
 
   let movedDuringPointer = false;
