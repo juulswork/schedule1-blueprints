@@ -1,15 +1,4 @@
-[repository_documentation_readme_md.md](https://github.com/user-attachments/files/36140759/repository_documentation_readme_md.md)
-# Schedule 1 Blueprints — Tactical Empire Planner (Modular JS Webapp)
-
-Converted from a single-file HTML page into a modular **ES6 Vanilla JavaScript + Vite** web application.
-
-## Project Structure
-
-```text
-schedule-1-blueprints-js/
-├── index.html
-├── package.json
-└── src/# Schedule 1 Blueprints — Tactical Empire Planner
+# Schedule 1 Blueprints — Tactical Empire Planner
 
 > An interactive, mobile-first CAD floor planner, batch restock calculator, and operational field guide for automating all 7 properties in *Schedule 1* (based on NeRdYViKiN's $30M+ Empire Guide).
 
@@ -188,31 +177,4 @@ To add a new facility or tweak an existing floor plan, edit `src/data/properties
   routes: [{ role: "BOTANIST 1", title: "Route Title", steps: ["Step 1", "Step 2"] }],
   tips: ["Operational tip"]
 }
-```
-    ├── main.js                 # App bootstrap, state, navigation, checklists, modals & events
-    ├── components/
-    │   └── tileMap.js          # TileMapController (2D grid renderer, pan, pinch-zoom, pin inspector)
-    ├── data/
-    │   └── properties.js       # Complete blueprint dataset for all 7 facilities
-    ├── styles/
-    │   └── main.css            # Deduplicated responsive theme & layout styles
-    └── utils/
-        ├── icons.js            # OpenMoji icon registry & tile function detector
-        ├── pwa.js              # Dynamic PWA manifest & install prompt handling
-        ├── security.js         # HTML escaping & safe tile label formatting
-        └── storage.js          # Schema-validated localStorage persistence
-```
-
-## Quick Start
-
-```bash
-npm install
-npm run dev
-```
-
-## Production Build
-
-```bash
-npm run build
-npm run preview
 ```
