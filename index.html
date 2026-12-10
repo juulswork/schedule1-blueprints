@@ -2,192 +2,228 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://cdn.jsdelivr.net data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; manifest-src 'self' blob:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" id="metaThemeColor" content="#06120b" />
-  <meta name="description" content="Schedule I Blueprints — Interactive CAD layouts, worker routes, filter configs, and build checklists for all 7 properties." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="S1 Blueprints" />
-  <title>Schedule I Blueprints — NerdyVikin Complete Empire Guide</title>
-
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
-  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
-
-  <link rel="stylesheet" href="./css/themes.css" />
-  <link rel="stylesheet" href="./css/layout.css" />
-  <link rel="stylesheet" href="./css/components.css" />
+  <meta name="application-name" content="S1 Blueprints" />
+  <link rel="icon" id="appFavicon" type="image/png" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
+  <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" />
+  <link rel="manifest" id="appManifest" />
+  <title>Schedule 1 Blueprints — Tactical Empire Planner</title>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-row">
-        <button type="button" class="brand-icon-btn" id="brandIconBtn" title="Click to open Empire Quick-Jump Overview">
-          <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="Schedule I Blueprints" decoding="async" />
-        </button>
-        <h1 id="brandTitleHeading" title="Click to open Empire Quick-Jump Overview">Schedule I Blueprints</h1>
-      </div>
-      <button type="button" class="brand-sub-btn" id="brandSubBtn" title="Click to view total empire progress & stats">
-        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F4B0.png" alt="Empire Stats" decoding="async" />
-        <span>NerdyVikin 7-Property Empire</span>
-      </button>
-      <div class="empire-mini-stats" id="empireMiniStats"></div>
+<div class="mobile-chrome" id="mobileChrome">
+  <div class="mobile-header-bar">
+    <button type="button" class="mobile-menu-btn" id="mobileDrawerToggleBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar">
+      <span>☰</span>
+      <span>Menu</span>
+    </button>
+    <div class="mobile-header-center">
+      <span class="mobile-header-kicker">S1 Empire Blueprints</span>
+      <span class="mobile-header-title" id="mobileActiveTitle">1. Motel Room</span>
     </div>
-
-    <div class="theme-bar">
-      <span id="themeLabel">🌿 Emerald</span>
-      <button type="button" class="theme-toggle-btn" id="themeToggleBtn">
-        <span id="themeAction">Light Mode</span>
-      </button>
-    </div>
-
-    <div id="navContainer"></div>
-
-    <div class="sidebar-footer">
-      <button type="button" class="sidebar-btn install" id="installAppBtn">
-        <span>Install as App</span>
-        <span class="install-badge" id="installBadge">PWA</span>
-      </button>
-      <button type="button" class="sidebar-btn reset" id="resetProgressBtn">
-        <span>Reset Checklists</span>
-      </button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="header-bar">
-      <div class="title-group">
-        <div class="prop-title-row">
-          <button type="button" class="prop-title-icon-btn" id="propTitleIconBtn" title="Click to toggle production pipeline & highlight core tiles on the map">
-            <img id="propTitleIconImg" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/26A1.png" alt="Property Function" decoding="async" />
-          </button>
-          <h2 id="title"></h2>
-        </div>
-        <div class="subtitle" id="subtitle"></div>
-        <div class="function-spotlight" id="functionSpotlight"></div>
-      </div>
-      <div class="stat-pills" id="statPills"></div>
-    </div>
-
-    <!-- Full-Width Raw Tile Floor Plan -->
-    <div class="card map-card">
-      <div class="card-header">
-        <h3>
-          <img class="h3-icon" id="mapHeaderIcon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="" decoding="async" />
-          <span>2D Raw Tile Blueprint</span>
-        </h3>
-        <span class="tag" id="mapTag">Raw Grid</span>
-      </div>
-      <div id="layoutContainer"></div>
-    </div>
-
-    <!-- Storage Filter Specs & Checklists -->
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <h3>Storage &amp; Filter Specs</h3>
-          <span class="tag">Exact Slots</span>
-        </div>
-        <div id="filtersContainer"></div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <div class="card">
-          <div class="card-header">
-            <h3>Equipment Shopping List</h3>
-            <span class="tag" id="equipTag">Build List</span>
-          </div>
-          <table>
-            <thead>
-              <tr><th style="width:32px;">✓</th><th>Item</th><th>Qty</th></tr>
-            </thead>
-            <tbody id="equipBody"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>Initial Supply &amp; Delivery Orders</h3>
-            <span class="tag" id="stockTag">Order List</span>
-          </div>
-          <table>
-            <thead>
-              <tr><th style="width:32px;">✓</th><th>Supply &amp; Vendor</th><th>Qty</th></tr>
-            </thead>
-            <tbody id="stockBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Worker Routes & Tips -->
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <h3>Worker &amp; Handler Routes</h3>
-          <span class="tag">Automation</span>
-        </div>
-        <div id="routesContainer"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3>Critical Video Rules &amp; Gotchas</h3>
-          <span class="tag">Must Know</span>
-        </div>
-        <ul class="tips-list" id="tipsList"></ul>
-        <div style="margin-top:16px;">
-          <div class="card-header" style="border:none; padding-bottom:6px; margin-bottom:4px;">
-            <h3>Custom Property Notes</h3>
-            <span class="tag" id="notesStatusTag">Auto-Saved</span>
-          </div>
-          <textarea class="notes-area" id="userNotes" maxlength="2000" placeholder="Add your own employee names, delivery reminders, or custom slot notes for this property..."></textarea>
-          <div class="note-meta">
-            <span id="noteCharCount">0 / 2000</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
+    <button type="button" class="mobile-hub-btn" id="mobileEmpireHubBtn" title="Open Empire Quick-Jump">
+      <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="" decoding="async" />
+      <span>Hub</span>
+    </button>
+  </div>
+  <div class="mobile-quick-strip" id="mobileQuickStrip" role="navigation" aria-label="Quick property switcher"></div>
 </div>
 
-<!-- Interactive Empire Quick-Jump Modal -->
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+<aside class="sidebar" id="appSidebar" aria-label="Empire Sidebar">
+  <div class="brand">
+    <button type="button" class="brand-icon-btn" id="brandIconBtn" title="Click for Empire Quick-Jump & Facility Roles">
+      <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="S1 Blueprints Icon" decoding="async" />
+    </button>
+    <div class="brand-text">
+      <div class="brand-kicker">CAD Floor Planner</div>
+      <h1 id="brandTitleHeading" title="Open Empire Overview">Schedule 1 Blueprints</h1>
+      <button type="button" class="brand-sub-btn" id="brandSubBtn" title="Click to toggle Empire Build Progress">
+        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F4B0.png" alt="Empire Stats Icon" decoding="async" />
+        <span>NeRdYViKiN $30M+ Guide</span>
+      </button>
+    </div>
+    <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close navigation menu">✕</button>
+  </div>
+
+  <div class="empire-mini-stats" id="empireMiniStats"></div>
+
+  <div class="sidebar-controls">
+    <button type="button" class="util-btn" id="themeToggleBtn" title="Switch between Midnight Emerald (Dark) and Botanical Vellum (Light)">
+      <span id="themeLabel">🌿 Emerald</span>
+      <span class="util-pill" id="themeAction">Light Mode</span>
+    </button>
+
+    <button type="button" class="util-btn" id="installAppBtn" title="Install as an App on Phone or Tablet">
+      <span>📲 Install App</span>
+      <span class="util-pill" id="installBadge">PWA Ready</span>
+    </button>
+  </div>
+
+  <div class="nav-section-label">Empire Facilities (7)</div>
+  <nav class="nav-list" id="navContainer" aria-label="Properties Navigation"></nav>
+  <button type="button" class="reset-btn" id="resetProgressBtn">Reset Checklists to Defaults</button>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="title-icon-btn" id="propTitleIconBtn" title="Click to inspect this facility's core pipeline & highlight its stations on the raw tile grid">
+        <img id="propTitleIconImg" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/26A1.png" alt="Facility Function Icon" decoding="async" />
+        <span class="title-icon-dot">★</span>
+      </button>
+      <div>
+        <h2 id="title"></h2>
+        <div class="meta" id="subtitle"></div>
+      </div>
+    </div>
+    <div class="pills" id="statPills"></div>
+  </header>
+
+  <section class="function-spotlight" id="functionSpotlight" aria-live="polite"></section>
+
+  <section class="grid-2 row-blueprint">
+    <article class="card">
+      <h3>
+        <span class="card-title-group">
+          <img class="card-title-icon" id="mapHeaderIcon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="" decoding="async" />
+          <span>Floor Layout &amp; Raw Tile Grid</span>
+        </span>
+        <span class="tag" id="mapTag">Raw Tile Grid</span>
+      </h3>
+      <div id="layoutContainer"></div>
+    </article>
+
+    <article class="card">
+      <h3>
+        <span class="card-title-group">
+          <img class="card-title-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F4CB.png" alt="" loading="lazy" decoding="async" />
+          <span>Storage Naming &amp; Slot Filters</span>
+        </span>
+        <span class="tag">Clipboard Setup</span>
+      </h3>
+      <div class="card-scroll" id="filtersContainer"></div>
+    </article>
+  </section>
+
+  <section class="grid-2 row-checklists">
+    <article class="card">
+      <h3>
+        <span class="card-title-group">
+          <img class="card-title-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F527.png" alt="" loading="lazy" decoding="async" />
+          <span>Equipment &amp; Quantities</span>
+        </span>
+        <span class="tag" id="equipTag">Build Checklist</span>
+      </h3>
+      <div class="card-scroll">
+        <table>
+          <thead><tr><th style="width:34px;">✓</th><th>Equipment</th><th style="width:88px;">Qty</th></tr></thead>
+          <tbody id="equipBody"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>
+        <span class="card-title-group">
+          <img class="card-title-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F6D2.png" alt="" loading="lazy" decoding="async" />
+          <span>Stocking Orders &amp; Quantities</span>
+        </span>
+        <span class="tag" id="stockTag">Supply Run</span>
+      </h3>
+      <div class="card-scroll">
+        <table>
+          <thead><tr><th style="width:34px;">✓</th><th>Item &amp; Vendor</th><th style="width:100px;">Qty</th></tr></thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid-2 row-operations">
+    <article class="card">
+      <h3>
+        <span class="card-title-group">
+          <img class="card-title-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F9ED.png" alt="" loading="lazy" decoding="async" />
+          <span>Employee Routes &amp; Machine Config</span>
+        </span>
+        <span class="tag">Exact Order</span>
+      </h3>
+      <div class="card-scroll" id="routesContainer"></div>
+    </article>
+
+    <article class="card">
+      <h3>
+        <span class="card-title-group">
+          <img class="card-title-icon" src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F4A1.png" alt="" loading="lazy" decoding="async" />
+          <span>Video Tips &amp; Personal Notes</span>
+        </span>
+        <span class="tag" id="notesStatusTag">Auto-Saved</span>
+      </h3>
+      <div class="card-scroll">
+        <ul class="tips" id="tipsList"></ul>
+      </div>
+      <div class="notes-wrap">
+        <div class="notes-meta">
+          <span>Local Field Notes</span>
+          <span id="noteCharCount">0 / 2000</span>
+        </div>
+        <textarea id="userNotes" maxlength="2000" placeholder="Add your own operational notes for this location..."></textarea>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- Empire Overview Quick-Jump Modal -->
 <div class="modal-backdrop" id="empireModal" role="dialog" aria-modal="true" aria-labelledby="empireModalTitle">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3 id="empireModalTitle">
-        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="Empire Map" decoding="async" />
-        <span>7-Property Progression Overview</span>
-      </h3>
+    <div class="modal-head">
+      <div class="modal-head-title">
+        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="Empire Hub" loading="lazy" decoding="async" />
+        <h4 id="empireModalTitle">Empire Map &amp; Facility Functions</h4>
+      </div>
       <button type="button" class="modal-close" data-close-modal="empireModal" aria-label="Close modal">✕</button>
     </div>
-    <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
-      Follow the chronological build order from the Motel boost lab up to Hyland Manor. Click any property below to jump directly to its blueprint:
-    </p>
+    <div style="font-size:0.8rem; color:var(--text-secondary);">
+      Select any facility below to jump directly to its raw tile grid and checklists:
+    </div>
     <div class="empire-grid" id="empireModalGrid"></div>
   </div>
 </div>
 
-<!-- Install App Instructions Modal -->
+<!-- Install Guide Modal for iOS / Android -->
 <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3 id="installModalTitle">
-        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/72x72/1F5FA.png" alt="Install App" decoding="async" />
-        <span>Install Schedule I Blueprints</span>
-      </h3>
+    <div class="modal-head">
+      <div class="modal-head-title">
+        <img src="https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji@17.0.0/color/618x618/1F5FA.png" alt="App Shortcut Icon" loading="lazy" decoding="async" />
+        <h4 id="installModalTitle">Install as Mobile / Tablet App</h4>
+      </div>
       <button type="button" class="modal-close" data-close-modal="installModal" aria-label="Close modal">✕</button>
     </div>
-    <ul class="install-steps">
-      <li><strong>Chrome / Edge (Windows, Mac, Linux):</strong> Click the <strong>Install icon</strong> in the right side of the browser address bar, or open the browser menu (⋮) → <em>Save and share</em> → <em>Install page as app</em>.</li>
-      <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share button</strong> at the bottom of Safari → scroll down and tap <strong>Add to Home Screen</strong>.</li>
-      <li><strong>Android (Chrome):</strong> Tap the menu (⋮) in the top right → tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
-    </ul>
+    <div class="install-platform">
+      <strong>iPhone &amp; iPad (Safari)</strong>
+      1. Tap the <b>Share</b> button (square with upward arrow) in Safari's toolbar.<br/>
+      2. Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.
+    </div>
+    <div class="install-platform">
+      <strong>Android Phone &amp; Tablet (Chrome / Edge / Samsung Internet)</strong>
+      1. Tap the <b>⋮ Menu</b> icon in the top-right corner.<br/>
+      2. Tap <b>Add to home screen</b> (or <b>Install app</b>) and confirm <b>Install</b>.
+    </div>
+    <div style="font-size:0.76rem; color:var(--muted);">
+      Once added, the planner launches full-screen from your Home Screen and preserves your checklist progress offline.
+    </div>
   </div>
 </div>
 
-<script type="module" src="./js/main.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
