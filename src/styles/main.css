@@ -1665,3 +1665,159 @@ textarea:focus {
   color: var(--muted);
   display: block;
 }
+
+
+/* Batch Restock Calculator Bar */
+.batch-calc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  flex-shrink: 0;
+}
+
+.batch-calc-left,
+.batch-calc-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.batch-calc-label {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.batch-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.batch-pill {
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  min-height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.14s;
+}
+
+.batch-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.batch-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.batch-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0 7px;
+  min-height: 30px;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.batch-input-wrap input {
+  width: 44px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: right;
+  padding: 3px 0;
+  outline: none;
+}
+
+.batch-input-wrap input::-webkit-inner-spin-button,
+.batch-input-wrap input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.batch-action-btn {
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  min-height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.14s;
+}
+
+.batch-action-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.batch-action-btn.active {
+  background: var(--cyan-dim);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.qty-badge.multiplied {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.qty-base-hint {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+tr.vendor-group-row td {
+  background: var(--panel-alt);
+  color: var(--purple);
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+@media (max-width: 600px) {
+  .batch-pill,
+  .batch-input-wrap,
+  .batch-action-btn {
+    min-height: 36px;
+  }
+}
