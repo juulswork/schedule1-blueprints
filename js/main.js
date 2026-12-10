@@ -1,3 +1,5 @@
+/** Application entry point: boots persisted state, wires global DOM/PWA listeners, and renders on load. */
+
 import { PROPERTIES } from "./data/properties.js";
 import { loadValidatedState, persistState, MAX_NOTE_LEN } from "./modules/storage.js";
 import { changeZoom, resetZoom, fitZoom, clearPin } from "./modules/tileGrid.js";
@@ -31,7 +33,7 @@ const appState = {
 let deferredInstallPrompt = null;
 let noteSaveTimer = null;
 
-/* PWA Install Prompt Listeners */
+/* PWA Install Prompt Listeners: defer native prompt so the sidebar button can trigger it on demand. */
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
@@ -53,12 +55,14 @@ function handleInstallClick() {
     });
     return;
   }
+  // Fallback for browsers without beforeinstallprompt (e.g. iOS Safari).
   const modal = document.getElementById("installModal");
   if (modal) modal.classList.add("open");
 }
 
 function resetProgress() {
   if (!window.confirm("Reset all checked items and custom notes?")) return;
+  // Preserve UI context (theme and current tab) while wiping checklist items and notes.
   const keepTheme = appState.saved.theme;
   const keepIdx = appState.activeIdx;
   appState.saved = { theme: keepTheme, activeIdx: keepIdx };
@@ -133,7 +137,7 @@ document.addEventListener("change", (e) => {
   toggleChecklistItem(appState, chk.dataset.chkProp, chk.dataset.chkType, Number(chk.dataset.chkIdx), chk);
 });
 
-/* Debounced Note Auto-Save (300ms) */
+/* Debounced Note Auto-Save (300ms) to avoid writing localStorage on every keystroke. */
 document.getElementById("userNotes").addEventListener("input", (e) => {
   const val = e.target.value.slice(0, MAX_NOTE_LEN);
   const countEl = document.getElementById("noteCharCount");
@@ -175,6 +179,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Hide install button when running as an installed PWA (checks standard display-mode and iOS Safari flag).
 if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
   const btn = document.getElementById("installAppBtn");
   if (btn) btn.style.display = "none";

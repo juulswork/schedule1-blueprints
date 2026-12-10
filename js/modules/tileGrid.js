@@ -1,10 +1,21 @@
+/** Interactive 2D blueprint viewport controller: binds wheel-zoom, drag-pan, touch-scroll, and tile pin/hover inspection. */
+
+/**
+ * Attaches zoom, mouse-drag pan, touch-scroll, hover-preview, and click-to-pin listeners to the active map.
+ * @param {Object} appState - Shared application state (reads/updates `pinnedCellEl`).
+ * @param {Object} prop - Active property definition passed to zoom and inspector handlers.
+ * @param {Function} [onAfterBind] - Optional callback invoked once listeners are attached (e.g. to sync highlights).
+ * @returns {void}
+ */
 export function bindMapInteractions(appState, prop, onAfterBind) {
   const vp = document.getElementById("mapViewport");
   const grid = document.getElementById("activeTileGrid");
   if (!vp || !grid) return;
 
+  // Defer centering one frame so layout and scroll dimensions are settled.
   requestAnimationFrame(centerMapInViewport);
 
+  // Only intercept Ctrl/Cmd+wheel for map zoom (requires passive: false); plain wheel scrolls naturally.
   vp.addEventListener("wheel", (e) => {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
@@ -19,6 +30,7 @@ export function bindMapInteractions(appState, prop, onAfterBind) {
   vp.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     activePointerType = e.pointerType;
+    // Let native browser touch-scrolling handle panning on touchscreens.
     if (e.pointerType === "touch") return;
 
     isDraggingMap = true;
@@ -38,6 +50,7 @@ export function bindMapInteractions(appState, prop, onAfterBind) {
     if (Math.abs(dx) > 6 || Math.abs(dy) > 6) movedDuringPointer = true;
     nextScrollLeft = dragScrollLeft - dx;
     nextScrollTop = dragScrollTop - dy;
+    // Batch scroll updates to animation frames to avoid layout thrashing during fast drags.
     if (!panRafPending) {
       panRafPending = true;
       requestAnimationFrame(() => {
@@ -58,6 +71,7 @@ export function bindMapInteractions(appState, prop, onAfterBind) {
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
 
+  // Track single-finger touch movement with the same 6px threshold so pans don't trigger tile clicks.
   let touchStartX = 0;
   let touchStartY = 0;
   vp.addEventListener("touchstart", (e) => {
@@ -75,6 +89,7 @@ export function bindMapInteractions(appState, prop, onAfterBind) {
   }, { passive: true });
 
   grid.addEventListener("pointerover", (e) => {
+    // Freeze inspector preview while a tile is pinned, dragging, or using touch.
     if (appState.pinnedCellEl || isDraggingMap || activePointerType === "touch") return;
     const cell = e.target.closest(".tile-cell:not(.wall-tile)");
     if (!cell) return;

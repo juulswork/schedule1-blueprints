@@ -1,3 +1,6 @@
+/** Static blueprint dataset for all 7 Schedule I properties; import wherever facility layouts, checklists, or routes are rendered. */
+
+// Tile coordinates (x, y) are 1-based grid positions with (w, h) cell spans; items layer over walls and floor cells.
 export const PROPERTIES = [
   {
     id: "motel",
